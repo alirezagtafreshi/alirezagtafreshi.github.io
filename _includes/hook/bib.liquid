@@ -1,0 +1,8 @@
+{% comment %}
+  Included by _layouts/bib.liquid after the venue line is built.
+  Formats it as a standard citation: Journal Volume(Issue): pages, Year.
+{% endcomment %}
+{% if entry.type == 'article' and entry.volume %}
+  {% capture entrytype %}{{ entrytype }} {{ entry.volume }}{% if entry.number %}({{ entry.number }}){% endif %}{% if entry.pages %}: {{ entry.pages | replace: '--', '–' }}{% endif %}{% endcapture %}
+{% endif %}
+{% assign entrymonth = '' %}

@@ -4,7 +4,7 @@
 
 title: blank # the website title (if blank, full name will be used instead)
 first_name:
-middle_name: 
+middle_name:
 last_name: Alireza G. Tafreshi
 email: alireza@zoology.ubc.ca
 description: > # the ">" symbol means to ignore newlines until "footer_text:"
@@ -95,7 +95,7 @@ pinterest_id: # your pinterest id
 publons_id: # your ID on Publons
 quora_username: # your Quora username
 research_gate_profile: # your profile on ResearchGate
-scholar_userid: qc6CJjYAAAAJ # your Google Scholar ID
+scholar_userid: yUTGv4UAAAAJ # your Google Scholar ID
 scopus_id: # your profile on Scopus
 semanticscholar_id: # your Semantic Scholar ID
 spotify_id: # your spotify id
@@ -312,8 +312,8 @@ display_categories: ["external-services"] # these categories will be displayed o
 # -----------------------------------------------------------------------------
 
 scholar:
-  last_name: [Einstein]
-  first_name: [Albert, A.]
+  last_name: [Tafreshi]
+  first_name: [Alireza G., Alireza, A. G., A.]
 
   style: apa
   locale: en
@@ -360,6 +360,7 @@ filtered_bibtex_keywords:
     pdf,
     poster,
     preview,
+    scholar_id,
     selected,
     slides,
     supp,
