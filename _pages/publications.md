@@ -2,7 +2,7 @@
 layout: page
 permalink: /publications/
 title: publications
-description: Updated automatically every two weeks.
+description:
 nav: true
 nav_order: 2
 ---
