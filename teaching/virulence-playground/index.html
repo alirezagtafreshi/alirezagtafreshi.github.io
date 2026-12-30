@@ -12,7 +12,7 @@ try { const t = localStorage.getItem("theme"); if (t === "light" || t === "dark"
 <title>Virulence playground | Alireza G. Tafreshi</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#141414);--ink:light-dark(#15171c,#f1f1ee);--mute:light-dark(#5a5f6b,#a5a7ad);--line:light-dark(#dcdfe5,#34363b);--field:light-dark(#eef1f6,#1e2024);--slow:light-dark(#0b6b78,#35a9b8);--fast:light-dark(#c8480a,#f0793a);--grow:light-dark(#ffe9a8,#4a3f17);--sus:light-dark(#dfe6f1,#262a31);--rem:light-dark(#aeb6c4,#4b515c);--dead:light-dark(#5b5560,#8d8794);--hue:light-dark(#2a78d6,#3987e5)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#141414);--ink:light-dark(#15171c,#f1f1ee);--mute:light-dark(#5a5f6b,#a5a7ad);--line:light-dark(#dcdfe5,#34363b);--field:light-dark(#eef1f6,#1e2024);--slow:light-dark(#0b6b78,#35a9b8);--fast:light-dark(#c8480a,#f0793a);--grow:light-dark(#ffe9a8,#4a3f17);--sus:light-dark(#dfe6f1,#262a31);--rem:light-dark(#aeb6c4,#4b515c);--dead:light-dark(#5b5560,#8d8794);--hue:light-dark(#2a78d6,#3987e5);--both:light-dark(#7db2ee,#4f86c9);--first:light-dark(#6a4fb3,#9a83dc)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{background:var(--bg);color:var(--ink);font:15px/1.45 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
@@ -32,7 +32,7 @@ button.go{background:var(--ink);color:var(--bg);min-width:88px}
 input[type=range]{width:100%;height:26px;margin:0;accent-color:var(--ink);cursor:pointer}.sl input{grid-column:1/-1}
 .note{color:var(--mute);font-size:13px;margin:2px 0 0}
 #stage{position:relative}#stage canvas,#stage svg{display:block;width:100%;height:clamp(340px,52vh,560px)}#stage canvas,#stage #top{position:absolute;inset:0;pointer-events:none}#plane{cursor:crosshair;touch-action:manipulation}
-.s{color:var(--hue);font-weight:700}#lineq{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 18px;margin-top:10px;padding-top:8px;border-top:2px solid var(--ink)}#lineq p{margin:0}#lineq .now{font-size:20px;font-variant-numeric:tabular-nums;white-space:nowrap}#S{accent-color:var(--hue)}.sus{display:grid;grid-template-columns:auto 1fr 52px;gap:4px 12px;align-items:center;margin-top:8px;font-weight:600}.sus output{text-align:right;font-variant-numeric:tabular-nums}
+.s{color:var(--hue);font-weight:700}#lineq{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 18px;margin-top:10px;padding-top:8px;border-top:2px solid var(--ink)}#lineq p{margin:0}#lineq .now{font-size:20px;font-variant-numeric:tabular-nums}#S{accent-color:var(--hue)}.sus{display:grid;grid-template-columns:auto 1fr 52px;gap:4px 12px;align-items:center;margin-top:8px;font-weight:600}.sus output{text-align:right;font-variant-numeric:tabular-nums}
 #say{margin:2px 0 0;min-height:2.9em}
 table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;margin-top:8px}
 th,td{text-align:right;padding:5px 0 5px 8px;border-top:1px solid var(--line);font-weight:500}th:first-child{text-align:left;padding-left:0}thead th{color:var(--mute);border:0;font-size:13px}tbody td{font-weight:700}
@@ -40,7 +40,7 @@ th,td{text-align:right;padding:5px 0 5px 8px;border-top:1px solid var(--line);fo
 #rules .as{margin:10px 0 2px}#asm{margin:0;padding-left:18px;font-size:14px;line-height:1.4}#asm li{margin:0 0 3px}
 #world{display:block;width:100%;max-width:420px;aspect-ratio:1;image-rendering:pixelated;border-radius:6px}
 .key{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;margin-top:6px;align-items:center}.key span{display:flex;align-items:center;gap:6px}.key [hidden]{display:none}.key u{text-decoration:none}.key b{width:12px;height:12px;border-radius:2px}.key .bar{width:80px;height:12px;border-radius:2px}
-section.sub{margin-top:16px}.ts{display:block;width:100%;height:130px}
+section.sub{margin-top:16px}.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px 20px;margin-top:8px}.two svg{display:block;width:100%;height:290px;cursor:pointer}#mapSay{margin:0 0 4px}.ts{display:block;width:100%;height:130px}
 .chk{display:flex;flex-wrap:wrap;gap:0 16px;font-size:14px}.chk label{display:flex;align-items:center;gap:6px;min-height:36px;cursor:pointer}.chk input{width:18px;height:18px;accent-color:var(--ink)}
 details{margin-top:24px;border-top:2px solid var(--ink);padding-top:4px}summary{font-weight:700;min-height:44px;display:flex;align-items:center;cursor:pointer}details p{max-width:75ch;margin:0 0 10px}
 .sec{margin:0;padding:0;border-top:1px solid var(--line)}.sec:last-child{border-bottom:1px solid var(--line)}.sec>summary{display:grid;grid-template-columns:minmax(0,1fr) 12px;gap:0 10px;align-content:center;min-height:48px;padding:8px 0;list-style:none}.sec>summary::-webkit-details-marker{display:none}.sec>summary::after{content:"";grid-area:1/2;align-self:center;justify-self:center;width:8px;height:8px;border:solid var(--mute);border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg);transition:transform .15s}.sec[open]>summary::after{transform:translateY(2px) rotate(225deg)}.sec>summary:hover::after{border-color:var(--ink)}.gist{grid-column:1;font-weight:400;font-size:13px;line-height:1.35;color:var(--mute);font-variant-numeric:tabular-nums}.sec[open] .gist{display:none}.sec>div.in{padding:0 0 14px}@media(prefers-reduced-motion:reduce){.sec>summary::after{transition:none}}
@@ -78,14 +78,19 @@ progress{flex:1;height:6px;accent-color:var(--hue)}
 <div class="sus"><label for="S" id="lS">Susceptible hosts</label><input type="range" id="S" min="0" max="1" step="0.01"><output id="oS" for="S"></output></div>
 <p id="say"></p>
 <div class="chk"><label><input type="checkbox" id="fInv">Lines of equal invasion fitness</label><label><input type="checkbox" id="fLong">Lines of equal long-term fitness</label></div>
-<table><thead><tr><th></th><th>Best at invasion</th><th>Best long term</th><th>Virus now</th></tr></thead><tbody id="tb"></tbody></table>
+<table><thead><tr id="head"></tr></thead><tbody id="tb"></tbody></table>
+<section class="sub" id="maps" hidden><h2>Who lasts, for every seasonal difference</h2>
+<p id="mapSay" aria-live="polite"></p>
+<div class="key"><span><b style="background:var(--fast)"></b>Virulent wins</span><span><b style="background:var(--slow)"></b>Mild wins</span><span><b style="background:var(--both)"></b>Both persist</span><span><b style="background:var(--first)"></b>Whoever is there first</span></div>
+<div class="two"><svg id="mA" role="img" aria-label="Long-run outcome for every pair of seasonal amplitudes"></svg><svg id="mL" role="img" aria-label="Long-run outcome for every difference in timing"></svg></div>
+<p class="note">Click a square to use its settings. The ring shows where you are. The maps come from the equations, for one population where everyone mixes. On the grid, a rare virus can also die out by chance.</p></section>
 </div>
 <div>
 <h2>The host population</h2>
 <canvas id="world" width="100" height="100" role="img" aria-label="Grid of ten thousand hosts coloured by the virulence of their infection"></canvas>
 <div class="key"><span><b style="background:var(--sus)"></b>Susceptible</span><span><b style="background:var(--rem)"></b><u id="kR">Immune</u></span><span id="kD" hidden><b style="background:var(--dead)"></b>Dead</span><span id="kE" hidden><b style="background:var(--bg);border:1px solid var(--mute)"></b>No host</span><span>Mild <b class="bar" id="bar"></b> Virulent</span></div>
 <p class="note" id="status"></p>
-<section class="sub"><h2>Average virulence</h2><svg class="ts" id="tA" role="img" aria-label="Average virulence over time"></svg></section>
+<section class="sub"><h2 id="hA">Average virulence</h2><svg class="ts" id="tA" role="img" aria-label="Average virulence over time"></svg></section>
 <section class="sub"><h2 id="hS">Susceptible hosts</h2><svg class="ts" id="tS" role="img" aria-label="Fraction of hosts susceptible over time"></svg></section>
 <section class="sub" id="secT" hidden><h2>Transmission through the year</h2><svg class="ts" id="tT" role="img" aria-label="Seasonal transmission rate of the two best viruses over one year"></svg></section>
 <div id="rules"><h2>How each host changes, rate per day</h2>
@@ -150,8 +155,11 @@ progress{flex:1;height:6px;accent-color:var(--hue)}
 <p>With a journey of J days, each infection must also last the trip, which has probability e<sup>−(α + death)J</sup>. Virulent viruses fail more often. A virus never chooses to travel, and no virus is picked for its traits.</p></div>
 <figure class="fig"><svg id="gE" role="img" aria-label="Chance that a variant is lost in the sample against the number of founders"></svg><figcaption>Small samples lose variety by chance. The lines show how often a variant is missing from the founders when it makes up 1%, 5% or 20% of infections.</figcaption></figure></div>
 <div class="why"><h3>Seasons</h3>
-<div><p class="eq">β(t) = β · M · (1 + A cos(2πt / year))</p><p>M is the mean and A the amplitude. Every virus is scaled by the same factor, so a fast virus gains more transmission in the high season in absolute terms. The year starts at its peak.</p><p>With even mixing in one population, this does not change which virus wins in the long run. Every virus meets the same average of S × season, so the one with the highest β/(death + α) still wins. In test runs average virulence settled at 0.10 with or without seasons. Seasons matter through the troughs: if transmission stays low for long enough, the virus dies out by chance.</p></div>
-<figure class="fig"><svg id="gF" role="img" aria-label="Seasonal multiplier over two years"></svg><figcaption>The multiplier over two years at the current mean and amplitude. The dashed line is the mean.</figcaption></figure></div>
+<div><p class="eq">β(t) = β · M · (1 + A cos(2πt / year))</p><p>M is the mean and A the amplitude. Unless you choose otherwise, every virus is scaled by the same factor, so a fast virus gains more transmission in the high season in absolute terms. The year starts at its peak.</p><p>With even mixing in one population, this does not change which virus wins in the long run. Every virus meets the same average of S × season, so the one with the highest β/(death + α) still wins. In test runs average virulence settled at 0.10 with or without seasons. Seasons matter through the troughs: if transmission stays low for long enough, the virus dies out by chance.</p></div>
+<figure class="fig"><svg id="gF" role="img" aria-label="Seasonal multiplier over two years"></svg><figcaption>The multiplier over two years at the current mean and amplitude. The dashed line is the mean. If seasons differ, orange is the virulent end and teal the mild end.</figcaption></figure></div>
+<div class="why"><h3>When do seasons change who wins?</h3>
+<div><p>Let one virus settle until its yearly cycle repeats. Another virus can invade if it grows on average over that cycle:</p><p class="eq">average of [season(t) × S(t)] × β &gt; α + death</p><p>If both viruses feel the <b>same season</b>, the average in brackets is the same number for both. It cancels when you compare them, so the one with the higher β/(α + death) always wins. This holds for any amplitude, and even if immunity fades faster after one virus than the other.</p></div>
+<div><p>If the seasons <b>differ</b>, each virus has its own average. A virus gains if its high season falls when many hosts are susceptible, and its rival decides when that is. So each virus can do well when it is rare, and both persist, or the virus with the lower R₀ can win.</p><p>Tick “Different for mild and virulent viruses” under “Model extensions” and “Two viruses, no evolution” under “Virus evolution” to see the maps. The closer the two R₀ values are, the easier it is for seasons to change the outcome.</p></div></div>
 <div class="why"><h3>Does population size matter?</h3>
 <div><p>There are two standard ways to write transmission. You can switch between them under “Model extensions”.</p>
 <ul><li><b>Share of hosts susceptible</b> (frequency dependent, βSI/N): an infected host meets the same number of living hosts a day in a small or a large population. Its contact is always drawn from living hosts.</li><li><b>Number of susceptible hosts</b> (density dependent, βSI): a contact is drawn from all sites on the grid. If the site is empty, the contact is wasted, so a smaller population means fewer infections.</li></ul>
@@ -164,7 +172,7 @@ progress{flex:1;height:6px;accent-color:var(--hue)}
 <div class="why"><h3>The code</h3>
 <div class="wide code"><p>Everything runs in your browser in plain JavaScript, with no simulation library. The grid is drawn on a canvas and the graphs are SVG. Chance comes from the browser’s own random number generator, without a fixed seed, so every run differs. Below is the code this page is running, not a copy. In it, <code>p</code> holds the slider values, <code>s</code> the state of each host, and <code>b</code> and <code>a</code> each infection’s β and α.</p><div id="src"></div></div></div>
 <div class="why"><h3>Choices worth questioning</h3>
-<div><ul><li>The curve α = c + kβⁿ is assumed, not measured. Its shape decides both best points.</li><li>Each host has at most one contact that leads to infection per step, and one virus at a time.</li><li>Immunity protects against every virus equally, and ends at the same rate for all.</li></ul></div>
+<div><ul><li>The curve α = c + kβⁿ is assumed, not measured. Its shape decides both best points.</li><li>Each host has at most one contact that leads to infection per step, and one virus at a time.</li><li>Immunity protects against every virus equally, and ends at the same rate for all unless you let seasons differ.</li></ul></div>
 <div><ul><li>With up to 10,000 hosts, chance matters less than in a village and more than in a country.</li><li>The average virus sits a little above the long-term best, because mutation keeps adding worse viruses.</li><li>Arriving in a new population takes no time on the clock, even with a long journey.</li></ul></div></div>
 </details>
 </main>
@@ -189,11 +197,27 @@ function wall(p, b) {
   return p.c + p.k * Math.pow(b, p.n);
 }
 
-// Seasonal multiplier of every virus's transmission rate on day t
-function season(p, t) {
+// Seasonal multiplier of transmission on day t. x says how virulent the virus is: 0 mild, 1 virulent.
+// If seasons treat viruses differently, amplitude and timing change gradually from the mild to the virulent end.
+function season(p, t, x = 1) {
   if (!p.season) return 1;
-  return p.M * (1 + p.amp * Math.cos(2 * Math.PI * t / p.P));
+  if (!p.own) return p.M * (1 + p.amp * Math.cos(2 * Math.PI * t / p.P));
+  const amplitude = x * p.amp + (1 - x) * p.ampM, lead = (1 - x) * p.lead / 12; // lead: share of a year
+  return p.M * (1 + amplitude * Math.cos(2 * Math.PI * (t / p.P + lead)));
 }
+
+// The two ends of that scale: the two viruses in play, or the long-term and invasion bests
+function ends(p) {
+  return p.two ? [p.a2, p.a1] : [wall(p, bestLong(p)), wall(p, bestInv(p))];
+}
+
+// Where virulence a lies between the ends, from 0 to 1
+function degree(a, [mild, virulent]) {
+  return virulent > mild ? Math.max(0, Math.min(1, (a - mild) / (virulent - mild))) : 1;
+}
+
+// Rate at which immunity fades after an infection of degree x
+const fades = (p, x) => p.season && p.own ? x * p.w + (1 - x) * p.wM : p.w;
 
 // A random number from a normal distribution with mean 0 and standard deviation 1
 function gauss() {
@@ -204,6 +228,7 @@ function gauss() {
 
 // The phenotype passed to a newly infected host
 function mutate(p, b, a) {
+  if (p.two) return [b, a]; // two fixed viruses, no evolution
   if (Math.random() < p.u) {
     // waste = virulence above the lowest value possible for this transmission rate
     const waste = Math.max(0, a - wall(p, b) + 0.6 * p.sd * gauss());
@@ -239,7 +264,7 @@ class World {
     this.b = new Float32Array(SITES); this.a = new Float32Array(SITES);
     this.t = 0; this.next = p.T || Infinity; this.moves = 0; this.lost = false; this.carried = 0;
     this.settle(p.dens);
-    this.seed(Array.from({ length: p.start || 50 }, () => [p.b0, p.a0]), p);
+    this.seed(Array.from({ length: p.start || (p.two ? 400 : 50) }, (_, i) => !p.two ? [p.b0, p.a0] : i % 2 ? [p.b2, p.a2] : [p.b1, p.a1]), p);
     this.count(p);
   }
   // Make a share of all sites able to hold a host
@@ -264,25 +289,27 @@ class World {
     }
   }
   count(p) {
-    let S = 0, I = 0, N = 0, mb = 0, ma = 0;
+    let S = 0, I = 0, N = 0, mb = 0, ma = 0, high = 0; const middle = (p.a1 + p.a2) / 2;
     for (let i = 0; i < SITES; i++) {
       if (this.s[i] < 3) N++;
       if (this.s[i] === 0) S++;
-      else if (this.s[i] === 1) { I++; mb += this.b[i]; ma += this.a[i]; }
+      else if (this.s[i] === 1) { I++; mb += this.b[i]; ma += this.a[i]; if (this.a[i] > middle) high++; }
     }
+    this.high = high; // infections with the more virulent of two viruses
     this.N = N; this.I = I; this.sites = S / SITES;
     this.S = p.fd ? S / Math.max(1, N) : S / SITES; // share of living hosts, or density
     if (I) { this.mb = mb / I; this.ma = ma / I; }
   }
   // One time step of 0.1 days
   step(p) {
-    const { s, b, a, fresh } = this, m = season(p, this.t);
+    const { s, b, a, fresh } = this, own = p.season && p.own, scale = ends(p), same = season(p, this.t);
     fresh.fill(0);
     const start = Math.floor(Math.random() * SITES);
     for (let j = 0; j < SITES; j++) {
       const i = (start + j) % SITES;
       if (s[i] === 1 && !fresh[i]) {
         // try to infect one contact
+        const m = own ? season(p, this.t, degree(a[i], scale)) : same;
         if (Math.random() < 1 - Math.exp(-m * b[i] * STEP)) {
           const q = contact(p, i, s);
           if (s[q] === 0) {
@@ -294,7 +321,7 @@ class World {
         const end = p.d + a[i];
         if (Math.random() < 1 - Math.exp(-end * STEP)) s[i] = Math.random() * end < p.d ? 0 : Math.random() < p.f ? 3 : 2;
       } else if (s[i] === 2) {
-        if (Math.random() < 1 - Math.exp(-(p.w + p.d) * STEP)) s[i] = 0; // immunity is lost, or the host dies and is replaced
+        if (Math.random() < 1 - Math.exp(-((own ? fades(p, degree(a[i], scale)) : p.w) + p.d) * STEP)) s[i] = 0; // immunity is lost, or the host dies and is replaced
       } else if (s[i] === 3) {
         if (Math.random() < 1 - Math.exp(-p.br * STEP)) s[i] = 0; // a birth fills the empty site
       }
@@ -341,16 +368,40 @@ class World {
 // The same model as equations, for one virus and even mixing. S and I are fractions of all sites.
 function equations(p, b, a, days) {
   let S = p.dens - 50 / SITES, I = 50 / SITES, D = 0, out = [[0, S, I]]; // D: dead, site empty
-  const h = 0.02;
+  const h = 0.02, x = degree(a, ends(p)), w = fades(p, x);
   for (let i = 1; i <= days / h; i++) {
     const N = p.dens - D, R = N - S - I; // N: hosts alive, R: immune
-    const inf = season(p, (i - 1) * h) * b * S * I / (p.fd ? N : 1);
-    S += h * (-inf + p.d * I + (p.w + p.d) * R + p.br * D);
+    const inf = season(p, (i - 1) * h, x) * b * S * I / (p.fd ? N : 1);
+    S += h * (-inf + p.d * I + (w + p.d) * R + p.br * D);
     D += h * (p.f * a * I - p.br * D);
     I += h * (inf - (a + p.d) * I);
     if (i % 50 === 0) out.push([i * h, S, I]);
   }
   return out;
+}
+
+// ---------- Long-run outcome for two viruses with seasons, from the equations ----------
+// One virus alone, followed until its yearly cycle settles. Returns the averages of S, S·cos and S·sin over the cycle.
+function alone(p, b, a, amplitude, w) {
+  const out = a + p.d, full = p.fd ? 1 : p.dens, beta = b * p.M * full;
+  if (beta <= out) return [1, 0, 0];
+  if (!amplitude) return [out / beta, 0, 0];
+  const K = Math.ceil(p.P * Math.max(1, 4 * beta * (1 + amplitude))), h = p.P / K, wave = Array.from({ length: 2 * K + 1 }, (_, k) => beta * (1 + amplitude * Math.cos(Math.PI * k / K)));
+  const burn = Math.ceil(Math.min(20000, 12 / (w + p.d) + 6 * p.P) / p.P), keep = 12;
+  let S = out / beta, I = (1 - S) * (w + p.d) / (out + w), sum = [0, 0, 0];
+  const dS = (S, I, B) => p.d - B * S * I - p.d * S + w * (1 - S - I), dI = (S, I, B) => I * (B * S - out);
+  for (let y = 0; y < burn + keep; y++) for (let k = 0; k < K; k++) {
+    if (y >= burn) { sum[0] += S; sum[1] += S * Math.cos(2 * Math.PI * k / K); sum[2] += S * Math.sin(2 * Math.PI * k / K); }
+    const A = wave[2 * k], B = wave[2 * k + 1], C = wave[2 * k + 2], s1 = dS(S, I, A), i1 = dI(S, I, A), s2 = dS(S + h / 2 * s1, I + h / 2 * i1, B), i2 = dI(S + h / 2 * s1, I + h / 2 * i1, B);
+    const s3 = dS(S + h / 2 * s2, I + h / 2 * i2, B), i3 = dI(S + h / 2 * s2, I + h / 2 * i2, B), s4 = dS(S + h * s3, I + h * i3, C), i4 = dI(S + h * s3, I + h * i3, C);
+    S += h / 6 * (s1 + 2 * s2 + 2 * s3 + s4); I += h / 6 * (i1 + 2 * i2 + 2 * i3 + i4);
+  }
+  return sum.map(v => v / keep / K);
+}
+// Can a rare virus grow, averaged over the year, while the other one is established? lead: how much earlier the rare one peaks, as a share of a year
+function invades(p, b, a, amplitude, lead, [S, C, D]) {
+  const beta = b * p.M * (p.fd ? 1 : p.dens);
+  return beta * (S + amplitude * (C * Math.cos(2 * Math.PI * lead) - D * Math.sin(2 * Math.PI * lead))) - a - p.d > 1e-5 * beta;
 }
 
 // ---------- Interface ----------
@@ -364,6 +415,9 @@ const SL=[['Population structure',[
  ['Model extensions',[
   ['M','Mean transmission','<i>M</i>',.5,1.5,.05,pct],
   ['amp','Seasonal amplitude','<i>A</i>',0,1,.05,pct],
+  ['ampM','Amplitude, mild viruses','',0,1,.05,pct],
+  ['lead','Mild viruses peak','',-6,6,.5,v=>v?`${Math.round(Math.abs(v)/12*p.P)} days ${v>0?'earlier':'later'}`:'at the same time'],
+  ['wM','Loss of immunity after mild viruses','',0,.3,.01,f2],
   ['P','Length of the year','',60,730,5,v=>v+' days'],
   ['dens','Host density','',.1,1,.05,pct],
   ['f','Infections that kill the host','',0,1,.05,pct],
@@ -380,10 +434,14 @@ const SL=[['Population structure',[
  ['Virus evolution',[
   ['u','Chance a new infection mutates','',0,1,.05,pct],
   ['sd','Size of a mutation','',.01,.15,.01,f2],
+  ['b1','Virulent virus, transmission','<i>β</i>',.05,2,.01,f2],
+  ['a1','Virulent virus, virulence','<i>α</i>',.03,1,.005,v=>v.toFixed(3)],
+  ['b2','Mild virus, transmission','<i>β</i>',.05,2,.01,f2],
+  ['a2','Mild virus, virulence','<i>α</i>',.03,1,.005,v=>v.toFixed(3)],
   ['speed','Playback, days per second','',2,60,2,same]]]];
-const EXTRA=['','<div class="chk"><label><input type="checkbox" id="season">Seasons</label></div>','<label class="note" for="fd">Transmission follows</label> <select id="fd"><option value="1">Share of hosts susceptible</option><option value="0">Number of susceptible hosts</option></select><p class="note" id="fdSay"></p>','<label class="note" for="mode">What moves</label> <select id="mode"><option value="number">A fixed number of infections</option><option value="infections">A share of infections</option><option value="hosts">A share of all hosts (migration)</option></select><p class="note" id="moveSay"></p>'];
-const base={c:.03,k:.4,n:2,d:.02,w:.05,g:1,T:0,mode:'number',F:50,q:.1,J:0,u:.3,sd:.04,b0:.8,a0:.45,speed:30,season:0,M:1,amp:.4,P:365,fd:1,dens:1,f:0,br:.05};
-const slowStart={b0:.5,a0:.2};
+const EXTRA=['','<div class="chk"><label><input type="checkbox" id="season">Seasons</label><label id="ownL"><input type="checkbox" id="own">Different for mild and virulent viruses</label></div>','<label class="note" for="fd">Transmission follows</label> <select id="fd"><option value="1">Share of hosts susceptible</option><option value="0">Number of susceptible hosts</option></select><p class="note" id="fdSay"></p>','<label class="note" for="mode">What moves</label> <select id="mode"><option value="number">A fixed number of infections</option><option value="infections">A share of infections</option><option value="hosts">A share of all hosts (migration)</option></select><p class="note" id="moveSay"></p>','<div class="chk"><label><input type="checkbox" id="two">Two viruses, no evolution</label></div>'];
+const base={c:.03,k:.4,n:2,d:.02,w:.05,g:1,T:0,mode:'number',F:50,q:.1,J:0,u:.3,sd:.04,b0:.8,a0:.45,speed:30,season:0,own:0,M:1,amp:.4,ampM:.4,lead:0,wM:.05,two:0,b1:.45,a1:.14,b2:.17,a2:.05,P:365,fd:1,dens:1,f:0,br:.05};
+const duel={two:1,d:.01,w:.1,wM:.1,P:180,speed:60}, slowStart={b0:.5,a0:.2};
 const EX=[
  ['Endemic, everyone mixes',{},'The virus has been in one large population for years. Which of the two best points does it evolve toward?'],
  ['New population every 12 days',{T:12},'The virus keeps reaching people who have never met it. Where does it go now?'],
@@ -395,18 +453,22 @@ const EX=[
  ['Half of all hosts migrate',{T:12,mode:'hosts',q:.5},'Every 12 days half the hosts are swapped for susceptible ones. Is this more like an invasion or an endemic virus?'],
  ['Long journeys',{T:12,F:200,J:3},'Only infections that last a three-day journey reach the next population. Who arrives?'],
  ['Seasons in one population',{season:1},'Transmission rises and falls each year. Do seasons change where the virus settles?'],
- ['Sparse hosts, number matters',{T:12,dens:.5,fd:0,...slowStart},'Half the sites are empty, and contacts with them are wasted. After a while, switch “Transmission follows” to the share. Where does the virus go?']];
+ ['Sparse hosts, number matters',{T:12,dens:.5,fd:0,...slowStart},'Half the sites are empty, and contacts with them are wasted. After a while, switch “Transmission follows” to the share. Where does the virus go?'],
+ ['Two viruses, no seasons',{...duel},'The virulent virus has the higher R₀. Does the mild one last?'],
+ ['Two viruses, shifted seasons',{...duel,season:1,own:1,amp:.5,ampM:.5,lead:3},'The same two viruses, but the mild one now peaks a quarter of a year earlier. Does the winner still push the other one out?'],
+ ['Two viruses, uneven seasons',{...duel,season:1,own:1,amp:.9,ampM:.5},'Seasons now affect the virulent virus more. Average transmission has not changed. Who wins?']];
 let p={...base},W,on=!matchMedia('(prefers-reduced-motion:reduce)').matches,acc=0,hist=[],hold=null,past=[],label=EX[0][0],msg='',last=0,lastDraw=0;
 
 $('exp').innerHTML=EX.map((e,i)=>`<option value="${i}">${e[0]}</option>`).join('')+'<option value="x" hidden>Your own settings</option>';
-$('ctl').innerHTML=SL.map(([t,a],i)=>`<details class="sec" id="fs${i}"${i?'':' open'}><summary>${t}<span class="gist" id="gs${i}"></span></summary><div class="in">${i===1?EXTRA[1]:''}${a.map(s=>`<div class="sl"><label for="${s[0]}">${s[1]} ${s[2]}</label><output id="o_${s[0]}" for="${s[0]}"></output><input type="range" id="${s[0]}" min="${s[3]}" max="${s[4]}" step="${s[5]}"></div>`).join('')}${i===1?EXTRA[2]:i===2?EXTRA[3]:''}</div></details>`).join('');
+$('ctl').innerHTML=SL.map(([t,a],i)=>`<details class="sec" id="fs${i}"${i?'':' open'}><summary>${t}<span class="gist" id="gs${i}"></span></summary><div class="in">${i===1?EXTRA[1]:i===4?EXTRA[4]:''}${a.map(s=>`<div class="sl"><label for="${s[0]}">${s[1]} ${s[2]}</label><output id="o_${s[0]}" for="${s[0]}"></output><input type="range" id="${s[0]}" min="${s[3]}" max="${s[4]}" step="${s[5]}"></div>`).join('')}${i===1?EXTRA[2]:i===2?EXTRA[3]:''}</div></details>`).join('');
 const all=SL.flatMap(g=>g[1]), show=s=>{ const v=s[6](p[s[0]]); $('o_'+s[0]).textContent=v; $(s[0]).setAttribute('aria-valuetext',v); };
-function sync(){ for(const s of all){ $(s[0]).value=p[s[0]]; show(s); } $('mode').value=p.mode; $('season').checked=!!p.season; $('fd').value=p.fd; shown(); }
+function sync(){ for(const s of all){ $(s[0]).value=p[s[0]]; show(s); } $('mode').value=p.mode; $('season').checked=!!p.season; $('own').checked=!!p.own; $('two').checked=!!p.two; $('fd').value=p.fd; shown(); }
 // a closed section still says what it is set to
-function gist(){ const o=id=>$('o_'+id).textContent, x=[p.season&&'seasons on',p.dens<1&&`density ${o('dens')}`,p.f&&`${o('f')} of infections kill`,!p.fd&&'number of hosts matters'].filter(Boolean);
-  [`Mixing ${o('g')} · γ ${o('w')} · death ${o('d')}`,x.length?x.join(' · '):'None in use',p.T?`Every ${o('T')} · ${p.mode==='number'?p.F+' infections':o('q')+(p.mode==='hosts'?' of all hosts':' of infections')}${p.J?` · journey ${o('J')}`:''}`:'Never',`Curve c ${o('c')} · k ${o('k')} · n ${o('n')}`,`${o('u')} mutate · size ${o('sd')} · ${p.speed} days per second`].forEach((v,i)=>$('gs'+i).textContent=v[0].toUpperCase()+v.slice(1)); }
+function gist(){ const o=id=>$('o_'+id).textContent, x=[p.season&&(p.own?'seasons differ by virus':'seasons on'),p.dens<1&&`density ${o('dens')}`,p.f&&`${o('f')} of infections kill`,!p.fd&&'number of hosts matters'].filter(Boolean);
+  [`Mixing ${o('g')} · γ ${o('w')} · death ${o('d')}`,x.length?x.join(' · '):'None in use',p.T?`Every ${o('T')} · ${p.mode==='number'?p.F+' infections':o('q')+(p.mode==='hosts'?' of all hosts':' of infections')}${p.J?` · journey ${o('J')}`:''}`:'Never',`Curve c ${o('c')} · k ${o('k')} · n ${o('n')}`,p.two?`Two viruses, no evolution · ${p.speed} days per second`:`${o('u')} mutate · size ${o('sd')} · ${p.speed} days per second`].forEach((v,i)=>$('gs'+i).textContent=v[0].toUpperCase()+v.slice(1)); }
 // show only the controls that do something now
-function shown(){ gist(); const hide=(id,v)=>$(id).closest('.sl').classList.toggle('off',v), n=p.mode==='number'; hide('F',!p.T||!n); hide('q',!p.T||n); hide('J',!p.T); $('mode').classList.toggle('off',!p.T); $('mode').previousElementSibling.classList.toggle('off',!p.T); for(const id of ['M','amp','P']) hide(id,!p.season); hide('br',!p.f); $('secT').hidden=!p.season;
+function shown(){ gist(); const hide=(id,v)=>$(id).closest('.sl').classList.toggle('off',v), n=p.mode==='number'; hide('F',!p.T||!n); hide('q',!p.T||n); hide('J',!p.T); $('mode').classList.toggle('off',!p.T); $('mode').previousElementSibling.classList.toggle('off',!p.T); for(const id of ['M','amp','P']) hide(id,!p.season); for(const id of ['ampM','lead','wM']) hide(id,!p.season||!p.own); $('ownL').hidden=!p.season; for(const id of ['u','sd']) hide(id,p.two); for(const id of ['b1','a1','b2','a2']) hide(id,!p.two);
+  document.querySelector('label[for="amp"]').innerHTML=p.season&&p.own?'Amplitude, virulent viruses':'Seasonal amplitude <i>A</i>'; $('hA').textContent=p.two?'Infected hosts, by virus':'Average virulence'; $('head').innerHTML='<th></th>'+(p.two?['Virulent virus','Mild virus']:['Best at invasion','Best long term','Virus now']).map(v=>`<th>${v}</th>`).join(''); maps(); hide('br',!p.f); $('secT').hidden=!p.season;
   const vary=p.dens<1||p.f>0; $('kD').hidden=p.f===0; $('kE').hidden=p.dens===1; $('kR').textContent=p.f===1?'Immune (none)':'Immune'; $('lS').innerHTML=(p.fd?'Susceptible hosts':'Susceptible density')+' <span class="s">S</span>'; $('hS').innerHTML=$('lS').innerHTML+(p.season?', sets the slope with the season':', sets the slope of the black line');
 
   $('fdSay').textContent=!vary?'Every site holds a living host, so both versions give the same result. Lower the host density or let infections kill hosts to see a difference.':p.fd?'Frequency dependent, βSI/N. Every contact is with a living host, so population size does not matter.':'Density dependent, βSI. Contacts with empty sites are wasted, so a smaller population spreads the virus more slowly.';
@@ -415,18 +477,24 @@ function changed(){ $('exp').value='x'; label='your settings'; ask('Changes appl
 $('mode').onchange=e=>{ p.mode=e.target.value; changed(); };
 $('fd').onchange=e=>{ p.fd=+e.target.value; W.count(p); changed(); };
 $('season').onchange=e=>{ p.season=e.target.checked?1:0; changed(); };
+$('own').onchange=e=>{ p.own=e.target.checked?1:0; changed(); };
+$('two').onchange=e=>{ p.two=e.target.checked?1:0; pair(); restart(); changed(); };
+// keep both viruses possible, and the virulent one the more virulent
+function pair(){ if(!p.two) return; const up=v=>Math.ceil(v/.005-1e-9)*.005; p.a2=Math.min(1,Math.max(p.a2,up(wall(p,p.b2)))); p.a1=Math.min(1,Math.max(p.a1,up(wall(p,p.b1)),p.a2+.005)); for(const s of all) if(/^[ab][12]$/.test(s[0])){ $(s[0]).value=p[s[0]]; show(s); } }
 for(const s of all) $(s[0]).addEventListener('input',e=>{ const id=s[0]; p[id]=+e.target.value; show(s); if(id==='speed') return gist();
   if(id==='dens'){ W.settle(p.dens); W.count(p); if(!W.I) W.lost=true; world(); }
+  if(id==='P') show(all.find(q=>q[0]==='lead'));
   if(id==='T') W.next=p.T?W.t+p.T:Infinity;
-  if('ckn'.includes(id)){ past=[]; for(let i=0;i<SITES;i++) if(W.s[i]===1) W.a[i]=Math.max(W.a[i],wall(p,W.b[i])); W.count(p); }
+  if(/^[ab][12]$/.test(id)||(p.two&&'ckn'.includes(id))){ pair(); restart(); }
+  else if('ckn'.includes(id)){ past=[]; for(let i=0;i<SITES;i++) if(W.s[i]===1) W.a[i]=Math.max(W.a[i],wall(p,W.b[i])); W.count(p); }
   changed(); });
 const ask=t=>$('ask').textContent=t;
 function play(v){ on=v; if(v) hold=null; $('play').textContent=v?'Pause':'Play'; }
 function keepPast(){ if(W&&!W.lost&&W.t>100) past=[...past,[W.mb,W.ma]].slice(-5); }
-function restart(){ p.a0=Math.max(p.a0,wall(p,p.b0)); W=new World(p); hist=[]; acc=0; hold=null; msg=''; rec(); draw(); world(); }
+function restart(){ pair(); p.a0=Math.max(p.a0,wall(p,p.b0)); W=new World(p); hist=[]; acc=0; hold=null; msg=''; rec(); draw(); world(); maps(); }
 $('play').onclick=()=>{ if(!on&&W.lost) restart(); play(!on); if($('ask').textContent.startsWith('Ready')) ask(EX[+$('exp').value]?.[2]||'Watch which way the cloud moves.'); draw(); };
 $('again').onclick=()=>{ keepPast(); restart(); play(false); ask('Ready on day 0. Press Play to start.'); };
-function load(i,run=on){ const q=EX[i],o={...p}; $('exp').value=i; keepPast(); p={...base,...q[1],speed:p.speed}; if(o.c!==p.c||o.k!==p.k||o.n!==p.n) past=[]; label=q[0]; ask(q[2]); sync(); restart(); play(run); if(!run) draw(); }
+function load(i,run=on){ if(i<0) i=EX.length+i; const q=EX[i],o={...p}; $('exp').value=i; keepPast(); p={...base,...q[1],speed:q[1].speed||p.speed}; if(o.c!==p.c||o.k!==p.k||o.n!==p.n) past=[]; label=q[0]; ask(q[2]); sync(); restart(); play(run); if(!run) draw(); }
 $('exp').onchange=e=>load(+e.target.value);
 addEventListener('keydown',e=>{ if(e.code==='Space'&&!/^(BUTTON|SELECT|SUMMARY|A)$/.test(e.target.tagName)&&e.target.type!=='checkbox'){ e.preventDefault(); $('play').click(); } });
 $('fInv').onchange=$('fLong').onchange=()=>draw();
@@ -481,6 +549,9 @@ const STEPS=[
  ['Extension: seasons',()=>$('fs1'),()=>load(9,!calm),
   'Transmission now rises and falls over a year. The line on the plot tilts with the season as well as with the supply of hosts. Change the mean and the amplitude, and see whether average virulence settles anywhere new.',
   'Every virus is scaled by the same seasonal factor, 1 + A cos(2πt/year) times the mean. Virulence, immunity and death do not change with the season.','rs'],
+ ['Extension: seasons that differ between viruses',()=>$('maps'),()=>load(12,!calm),
+  'Here are two fixed viruses, and the virulent one has the higher R₀. The mild one now peaks a quarter of a year earlier, and both should persist. The maps show who lasts for every pair of amplitudes and every shift in timing. Click a square to try it.',
+  'Average transmission over the year is never changed. If both viruses had the same season, the one with the higher R₀ would always win. The maps come from equations, so on the grid a rare virus can still die out by chance.','r'],
  ['Extension: does population size matter?',()=>$('fs1'),()=>load(10,!calm),
   'Half the sites are now empty, and transmission follows the number of susceptible hosts. Contacts with empty sites are wasted, so even the best virus at invasion is a mild one. Switch “Transmission follows” to the share, and the invasion best jumps back up.',
   'With the number, contacts rise with population density (βSI). With the share, everyone has the same number of contacts however many hosts there are (βSI/N). Many real diseases seem to fall somewhere between.','rs'],
@@ -498,13 +569,13 @@ $('tour').onclick=()=>step(0); $('cB').onclick=()=>step(Math.max(0,at-1)); $('cX
 $('cF').onclick=()=>{ if(at===STEPS.length-1){ endTour(); scrollTo({top:0}); $('tour').focus({preventScroll:true}); } else step(at+1); };
 addEventListener('keydown',e=>{ if(at<0||/INPUT|SELECT/.test(e.target.tagName)) return; if(e.key==='Escape') $('cX').click(); else if(e.key==='ArrowRight'&&at<STEPS.length-1) step(at+1); else if(e.key==='ArrowLeft'&&at>0) step(at-1); });
 
-function rec(){ hist.push([W.t,W.I?W.ma:null,W.S]); if(hist.length>700) hist=hist.filter((_,i)=>i%2===0||i===hist.length-1); }
+function rec(){ hist.push([W.t,W.I?W.ma:null,W.S,W.high/SITES,(W.I-W.high)/SITES]); if(hist.length>700) hist=hist.filter((_,i)=>i%2===0||i===hist.length-1); }
 
 // ---------- Colours ----------
 const probe=document.createElement('i'); probe.hidden=true; document.body.append(probe); let C={};
 function colours(){ for(const k of ['slow','fast','sus','rem','dead','mute','bg','ink']){ probe.style.color=`var(--${k})`; C[k]=getComputedStyle(probe).color.match(/[\d.]+/g).slice(0,3).map(Number); } if(C.sus.every(v=>v<=1)) for(const k in C) C[k]=C[k].map(v=>v*255); C.mid=[150,128,112]; const q=c=>`rgb(${c})`; $('bar').style.background=`linear-gradient(90deg,${q(C.slow)},${q(C.mid)},${q(C.fast)})`; }
 // teal at the long-term best, orange at the invasion best
-function shade(a){ const lo=Math.log(wall(p,bestLong(p))+.001),hi=Math.log(wall(p,bestInv(p))+.001),t=Math.max(0,Math.min(1,(Math.log(a+.001)-lo)/Math.max(.2,Math.min(hi-lo,2.2)))); const [x,y,u]=t<.5?[C.slow,C.mid,t*2]:[C.mid,C.fast,t*2-1]; return x.map((v,i)=>Math.round(v+(y[i]-v)*u)); }
+function shade(a){ if(p.two) return a>(p.a1+p.a2)/2?C.fast:C.slow; const lo=Math.log(wall(p,bestLong(p))+.001),hi=Math.log(wall(p,bestInv(p))+.001),t=Math.max(0,Math.min(1,(Math.log(a+.001)-lo)/Math.max(.2,Math.min(hi-lo,2.2)))); const [x,y,u]=t<.5?[C.slow,C.mid,t*2]:[C.mid,C.fast,t*2-1]; return x.map((v,i)=>Math.round(v+(y[i]-v)*u)); }
 colours(); const redo=()=>{ colours(); draw(); world(); };
 
 // ---------- The host grid ----------
@@ -515,69 +586,74 @@ function world(){ const D=img.data; for(let i=0;i<SITES;i++){ const v=W.s[i],c=v
 let ruleAt=0;
 // Force of infection: each infected host spreads its rate β over the hosts it can reach. Averaged over susceptible hosts, per day.
 function force(){
-  const m=season(p,W.t), alive=p.fd?Math.max(1,W.N):SITES, near=new Float64Array(SITES), local=p.g<1; let all=0,sb=0;
-  for(let i=0;i<SITES;i++) if(W.s[i]===1){ const b=m*W.b[i]; sb+=W.b[i]; all+=b*p.g/alive;
+  const own=p.season&&p.own,sc=ends(p),m0=season(p,W.t), alive=p.fd?Math.max(1,W.N):SITES, near=new Float64Array(SITES), local=p.g<1; let all=0,sb=0,sm=0;
+  for(let i=0;i<SITES;i++) if(W.s[i]===1){ const b=(own?season(p,W.t,degree(W.a[i],sc)):m0)*W.b[i]; sb+=W.b[i]; sm+=b; all+=b*p.g/alive;
     if(local){ const x=i%SIDE,y=(i/SIDE)|0,sites=[]; for(let a=-1;a<=1;a++) for(let c=-1;c<=1;c++) if(a||c) sites.push((x+a+SIDE)%SIDE+SIDE*((y+c+SIDE)%SIDE)); const n=p.fd?sites.filter(q=>W.s[q]<3).length:8; for(const q of sites) near[q]+=b*(1-p.g)/Math.max(1,n); } }
-  let sum=0,S=0; for(let i=0;i<SITES;i++) if(W.s[i]===0){ S++; sum+=all+near[i]; } const b=W.I?sb/W.I:0, rate=S?sum/S:0;
+  let sum=0,S=0; for(let i=0;i<SITES;i++) if(W.s[i]===0){ S++; sum+=all+near[i]; } const b=W.I?sb/W.I:0, m=sb?sm/sb:m0, rate=S?sum/S:0;
   return {rate,b,m,share:b*m?rate/(b*m):0}; }
 function rules(force_){ const now=performance.now(); if(!force_&&now-ruleAt<200) return; ruleAt=now;
   const F=force(); let a=0; for(let i=0;i<SITES;i++) if(W.s[i]===1) a+=W.a[i]; a/=Math.max(1,W.I);
+  const aWhy=p.two?'α is the average of the two viruses, so it follows the more common one.':'α changes only as the virus evolves.', own=p.season&&p.own; let g=p.w; if(own){ const sc=ends(p); let q=0,k=0; for(let i=0;i<SITES;i++) if(W.s[i]===2){ q+=fades(p,degree(W.a[i],sc)); k++; } if(k) g=q/k; }
   const v='var(--', x=n=>n.toFixed(n&&n<.1995?3:2), top=Math.max(1,Math.ceil(Math.max(F.rate,a))), G={S:['sus)','Susceptible'],I:['fast)','Infected'],R:['rem)','Immune'],D:['dead)','Empty site']};
   const dot=k=>`<i style="background:${v}${G[k][0]}"></i>${G[k][1]}`;
   const row=(from,to,rate,eq,why)=>`<div><dt><span>${dot(from)} <em>→</em> ${dot(to)}</span><strong>${x(rate)}</strong></dt><dd><div class="bar"><b style="width:${100*rate/top}%;background:${v}${from==='S'?G.I[0]:G[from][0]}"></b></div><span class="eq">${eq}</span>${why}</dd></div>`;
-  $('rl').innerHTML=row('S','I',F.rate,`β${p.season?' × season':''} × infected share${p.g<1?' within reach':''} = ${x(F.b)}${p.season?' × '+x(F.m):''} × ${x(F.share)}`,`Rises and falls with the number of infected hosts${p.season?' and the season':''}. β changes as the virus evolves.`)
-   +(W.I?(p.f<1?row('I','R',a*(1-p.f),p.f?`α × share that survive = ${x(a)} × ${x(1-p.f)}`:`α = ${x(a)}`,'α changes only as the virus evolves.'):'')+(p.f?row('I','D',a*p.f,`α × share killed = ${x(a)} × ${x(p.f)}`,'α changes only as the virus evolves.'):''):'')
-   +(p.f<1?row('R','S',p.w,`γ = ${x(p.w)}`,'Set by your slider, so it stays the same.'):'')
+  $('rl').innerHTML=row('S','I',F.rate,`β${p.season?' × season':''} × infected share${p.g<1?' within reach':''} = ${x(F.b)}${p.season?' × '+x(F.m):''} × ${x(F.share)}`,`Rises and falls with the number of infected hosts${p.season?' and the season':''}. ${p.two?'β is the average of the two viruses.':'β changes as the virus evolves.'}`)
+   +(W.I?(p.f<1?row('I','R',a*(1-p.f),p.f?`α × share that survive = ${x(a)} × ${x(1-p.f)}`:`α = ${x(a)}`,aWhy):'')+(p.f?row('I','D',a*p.f,`α × share killed = ${x(a)} × ${x(p.f)}`,aWhy):''):'')
+   +(p.f<1?row('R','S',g,`γ = ${x(g)}`,own&&p.w!==p.wM?'Averaged over immune hosts. It depends on which virus they had.':'Set by your slider, so it stays the same.'):'')
    +(p.f?row('D','S',p.br,`births = ${x(p.br)}`,'Set by your slider, so it stays the same.'):'');
   $('rn').innerHTML=`Any host can also die of other causes, at rate ${x(p.d)}, and a susceptible newborn takes its place. Bars run from 0 to ${top} per day.`;
   $('asm').innerHTML=[p.g===1?'Mixing is 100%: an infected host can pick anyone on the grid, so position does not matter.':p.g===0?'Mixing is 0%: an infected host can only pick one of the 8 hosts around it.':`Mixing is ${pct(p.g)}: that share of picks can be anyone. The rest are one of the 8 hosts around it.`,
    'Hosts never move. A host carries one virus at a time, and immunity stops every virus.','A pick that lands on a host who is not susceptible does nothing.',
-   `A new infection copies β and α from its source, or mutates slightly with chance ${pct(p.u)}. It can infect others from the next step.`,'Changes happen by chance: a rate of 0.3 per day is a chance of about 0.03 in each step of 0.1 days, however long a host has been in its state. “More information” below shows why.'].map(t=>`<li>${t}</li>`).join(''); }
+   p.two?'A new infection is always the same virus as its source. It can infect others from the next step.':`A new infection copies β and α from its source, or mutates slightly with chance ${pct(p.u)}. It can infect others from the next step.`,...(own?['Seasons have their own strength and timing for mild and virulent viruses. Average transmission over the year stays the same.']:[]),'Changes happen by chance: a rate of 0.3 per day is a chance of about 0.03 in each step of 0.1 days, however long a host has been in its state. “More information” below shows why.'].map(t=>`<li>${t}</li>`).join(''); }
 
 // ---------- The phenotype plane ----------
 let G=null;
+// with different seasons there is no single z, so the fastest-growing virus is found by trying points along the curve
+function peak(S,sc){ let best=0,top=-9; for(let b=.02;b<BCAP;b+=.02){ const a=wall(p,b),v=S*season(p,W.t,degree(a,sc))*b-a; if(v>top){ top=v; best=b; } } return best; }
 function draw(){
   const svg=$('plane'),w=svg.clientWidth,h=svg.clientHeight; if(!w) return;
-  const S=hold===null?W.S:hold, m=season(p,W.t),M=mean(p),R1=M*full(p),e=S*m, bl=bestLong(p),al=wall(p,bl),bi=bestInv(p),ai=wall(p,bi),bs=bestAt(p,Math.max(e,1e-6)),as=wall(p,bs),R=ratio(p,bl,al),Ex=1/R,Sx=1/(R*M); // e: slope of the growth line
-  const xm=Math.max(1,Math.min(BCAP*1.05,1.6*bi,5.5*bl)), ym=Math.max(.3,Math.min(wall(p,xm),1.25*wall(p,Math.min(xm*.72,bi)))), y0=Math.max(.05*ym,p.d*1.2);
+  const own=p.season&&p.own,sc=ends(p),mv=season(p,W.t,1),mm=season(p,W.t,0),S=hold===null?W.S:hold, m=own?(mv+mm)/2:mv,M=mean(p),R1=M*full(p),e=S*m, bl=bestLong(p),al=wall(p,bl),bi=bestInv(p),ai=wall(p,bi),bs=own?peak(S,sc):bestAt(p,Math.max(e,1e-6)),as=wall(p,bs),R=ratio(p,bl,al),Ex=1/R,Sx=1/(R*M); // e: slope of the growth line
+  const xm=p.two?Math.max(.4,1.6*p.b1,1.6*p.b2):Math.max(1,Math.min(BCAP*1.05,1.6*bi,5.5*bl)), ym=p.two?Math.max(1.5*p.a1,Math.min(wall(p,xm),3*p.a1)):Math.max(.3,Math.min(wall(p,xm),1.25*wall(p,Math.min(xm*.72,bi)))), y0=Math.max(.05*ym,p.d*1.2);
   const L=44,B=40,T=10,Rt=12,X=v=>L+(w-L-Rt)*v/xm,Y=v=>h-B-(h-B-T)*(v+y0)/(ym+y0); G={X,Y,xm,ym,y0,L,B,T,Rt,w,h};
   const step=m=>[.1,.2,.5,1].find(q=>m/q<=6)||1; let s='';
+  const line=[]; if(own) for(let i=0;i<=160;i++){ const a=-p.d+(ym*1.3+p.d)*i/160,b=(a+p.d)/Math.max(1e-4,S*season(p,W.t,degree(a,sc))); line.push(`${X(Math.min(b,xm*20)).toFixed(1)} ${Y(a).toFixed(1)}`); } else line.push(`${X(0)} ${Y(-p.d)}`,`${X(xm)} ${Y(e*xm-p.d)}`);
   const pts=[]; for(let i=0;i<=80;i++){ const b=xm*i/80; pts.push(`${X(b).toFixed(1)} ${Y(Math.min(wall(p,b),ym*3)).toFixed(1)}`); }
   s+=`<clipPath id="fr"><rect x="${L}" y="${T}" width="${w-L-Rt}" height="${h-B-T}"/></clipPath><clipPath id="ok"><path d="M${pts.join('L')}L${X(xm)} -4000L${X(0)} -4000Z"/></clipPath><g clip-path="url(#fr)">`;
   s+=`<path d="M${pts.join('L')}L${X(xm)} -4000L${X(0)} -4000Z" fill="var(--field)"/>`;
-  s+=`<g clip-path="url(#ok)"><path d="M${X(0)} ${Y(-p.d)}L${X(xm)} ${Y(e*xm-p.d)}V${h+999}H${X(0)}Z" fill="var(--grow)"/></g>`;
+  s+=`<g clip-path="url(#ok)"><path d="M${line.join('L')}${own?`H${X(xm*20)}V${h+999}`:`V${h+999}`}H${X(0)}Z" fill="var(--grow)"/></g>`;
   for(let v=step(ym);v<ym;v+=step(ym)) s+=`<path d="M${L} ${Y(v)}H${w-Rt}" stroke="var(--line)" opacity=".7"/>`;
   if($('fInv').checked) for(let i=-6;i<=12;i++){ const q=i*xm/12; s+=`<path d="M${X(0)} ${Y(-q)}L${X(xm)} ${Y(xm-q)}" stroke="var(--fast)" stroke-width="1.8" stroke-dasharray=".1 6" stroke-linecap="round" opacity=".75"/>`; }
   if($('fLong').checked) for(const q of [.25,.4,.55,.7,.85,1]) s+=`<path d="M${X(0)} ${Y(-p.d)}L${X(xm)} ${Y(xm/(q*R)-p.d)}" stroke="var(--slow)" stroke-width="1.6" stroke-dasharray="7 5" opacity=".8"/>`;
-  s+=`<path d="M${X(0)} ${Y(-p.d)}L${X(xm)} ${Y(e*xm-p.d)}" stroke="var(--ink)" stroke-width="2"/><path d="M${pts.join('L')}" stroke="var(--ink)" stroke-width="4" stroke-linejoin="round"/></g>`;
+  s+=`<path d="M${line.join('L')}" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/><path d="M${pts.join('L')}" stroke="var(--ink)" stroke-width="4" stroke-linejoin="round"/></g>`;
   s+=`<path d="M${L} ${Y(0)}H${w-Rt}" stroke="var(--mute)"/><circle cx="${X(0)}" cy="${Y(-p.d)}" r="4" fill="var(--ink)"/>`;
   for(let v=0;v<=xm+1e-9;v+=step(xm)) s+=t(X(v),h-B+17,+v.toFixed(2),'middle'); for(let v=0;v<=ym;v+=step(ym)) s+=t(L-7,Y(v)+4,+v.toFixed(2),'end');
   s+=t((L+w-Rt)/2,h-4,'Transmission β, per day','middle')+`<text fill="var(--mute)" transform="translate(12 ${(T+h-B)/2}) rotate(-90)" text-anchor="middle">Virulence α, per day</text>`;
   s+=t(w-Rt-8,h-B-10,'Impossible','end');
-  const sS='<span class="s">S</span>'; $('eqN').innerHTML=p.season?`<i>z</i> = ${sS} × season = <span class="s">${f2(S)}</span> × ${f2(m)} = <b>${f2(e)}</b>`:`<i>z</i> = ${sS} = <span class="s">${f2(e)}</span>`;
+  const sS='<span class="s">S</span>'; $('eqN').innerHTML=own?`<i>z</i> = ${sS} × season = <b>${f2(S*mm)}</b> for mild, <b>${f2(S*mv)}</b> for virulent`:p.season?`<i>z</i> = ${sS} × season = <span class="s">${f2(S)}</span> × ${f2(m)} = <b>${f2(e)}</b>`:`<i>z</i> = ${sS} = <span class="s">${f2(e)}</span>`;
   svg.innerHTML=`<g fill="none" font-size="13" style="font-family:inherit">${s}</g>`; s='';
   const mark=(b,a,c,name,dx,dy,an)=>`<circle cx="${X(b)}" cy="${Y(a)}" r="8" fill="${c}" stroke="var(--bg)" stroke-width="2"/>`+tag(X(b)+dx,Y(a)+dy,name,an);
-  for(const [b,a] of past) s+=`<path d="M${X(b)} ${Y(a)-8}l8 8l-8 8l-8 -8z" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/>`;
-  {
+  if(!p.two) for(const [b,a] of past) s+=`<path d="M${X(b)} ${Y(a)-8}l8 8l-8 8l-8 -8z" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/>`;
+  if(p.two){ s+=mark(p.b1,p.a1,'var(--fast)','Virulent virus',-14,-10,'end')+mark(p.b2,p.a2,'var(--slow)','Mild virus',X(p.b2)>w*.6?-14:-4,-16,X(p.b2)>w*.6?'end':'start'); }
+  else {
     if(bi<=xm&&ai<=ym) s+=mark(bi,ai,'var(--fast)','Best at invasion',X(bi)>w*.72?-12:14,X(bi)>w*.72?-10:18,X(bi)>w*.72?'end':'start'); else s+=tag(w-Rt-6,T+18,'Best at invasion is off the chart →','end');
     s+=mark(bl,al,'var(--slow)','Best long term',12,20,'start');
     if(e>Ex*1.02&&bs<=xm&&Math.hypot(X(bs)-X(bi),Y(as)-Y(ai))>46&&Math.hypot(X(bs)-X(bl),Y(as)-Y(al))>46) s+=mark(bs,as,'var(--ink)','Best right now',12,18,'start');
   }
-  if(W.I){ const x=X(W.mb),y=Y(W.ma); s+=`<circle cx="${x}" cy="${y}" r="13" stroke="var(--ink)" stroke-width="3"/>`+tag(x-16,y-14,'Virus now','end',x); }
-  { const b=Math.min(xm*.97,(ym*.93+p.d)/Math.max(e,.001)),x=X(b)-10,y=b<xm*.96?Y(e*b-p.d):Y(e*Math.max(0,b-xm*115/(w-L-Rt))-p.d)+18; // the line's own label, with its slope
+  if(W.I&&!p.two){ const x=X(W.mb),y=Y(W.ma); s+=`<circle cx="${x}" cy="${y}" r="13" stroke="var(--ink)" stroke-width="3"/>`+tag(x-16,y-14,'Virus now','end',x); }
+  if(!own){ const b=Math.min(xm*.97,(ym*.93+p.d)/Math.max(e,.001)),x=X(b)-10,y=b<xm*.96?Y(e*b-p.d):Y(e*Math.max(0,b-xm*115/(w-L-Rt))-p.d)+18; // the line's own label, with its slope
     s+=`<text x="${Math.max(x,L+118)}" y="${Math.max(y,T+14)}" text-anchor="end" fill="var(--ink)" font-weight="700" stroke="var(--bg)" stroke-width="4" stroke-linejoin="round" paint-order="stroke">z = <tspan fill="var(${p.season?'--ink':'--hue'})">${f2(e)}</tspan></text>`; }
   $('top').innerHTML=`<g fill="none" font-size="13" style="font-family:inherit">${s}</g>`;
   cloud();
   if(document.activeElement!==$('S')||hold===null) $('S').value=S; $('oS').textContent=pct(S);
-  $('say').textContent=p.g<.5?'The line uses the average over the whole grid. Around each infection fewer hosts are susceptible than this, because its relatives got there first.':e<Ex*.98?`Below ${pct(Ex/m)} susceptible, no possible virus can grow.`:e<Ex*1.12?`Close to ${pct(Ex/m)} susceptible, only viruses near the highest R₀ can still grow. Long-term fitness decides.`:S>.8*full(p)?'Most hosts are susceptible. Many viruses can grow, and the fastest one wins: invasion fitness decides.':'Hosts are running out. The line tilts down, the yellow area shrinks, and the best virulence falls.'; if(!p.fd&&p.dens<1) $('say').textContent+=` Even with no infection, susceptible density would only be ${pct(p.dens)}.`; if(p.season) $('say').textContent+=` Season: transmission is at ${pct(m)}, which tilts the line too.`;
-  const col=(b,a)=>[f2(b),f2(a),p.d+a>0?(1/(p.d+a)).toFixed(1)+' d':'∞',f2(R1*ratio(p,b,a)),minus(f2(R1*b-a-p.d))], cs=[col(bi,ai),col(bl,al),W.I?col(W.mb,W.ma):Array(5).fill('–')];
+  $('say').textContent=own?'Seasons treat mild and virulent viruses differently, so z changes with virulence and the line bends. Viruses in the yellow area can grow right now.':p.g<.5?'The line uses the average over the whole grid. Around each infection fewer hosts are susceptible than this, because its relatives got there first.':e<Ex*.98?`Below ${pct(Ex/m)} susceptible, no possible virus can grow.`:e<Ex*1.12?`Close to ${pct(Ex/m)} susceptible, only viruses near the highest R₀ can still grow. Long-term fitness decides.`:S>.8*full(p)?'Most hosts are susceptible. Many viruses can grow, and the fastest one wins: invasion fitness decides.':'Hosts are running out. The line tilts down, the yellow area shrinks, and the best virulence falls.'; if(!p.fd&&p.dens<1) $('say').textContent+=` Even with no infection, susceptible density would only be ${pct(p.dens)}.`; if(p.season&&!own) $('say').textContent+=` Season: transmission is at ${pct(m)}, which tilts the line too.`;
+  const col=(b,a)=>[f2(b),f2(a),p.d+a>0?(1/(p.d+a)).toFixed(1)+' d':'∞',f2(R1*ratio(p,b,a)),minus(f2(R1*b-a-p.d))], cs=p.two?[col(p.b1,p.a1),col(p.b2,p.a2)]:[col(bi,ai),col(bl,al),W.I?col(W.mb,W.ma):Array(5).fill('–')];
   $('tb').innerHTML=['Transmission <i>β</i>','Virulence <i>α</i>','Infection lasts','Long-term fitness <i>R</i>₀','Growth at invasion'].map((n,i)=>`<tr><th>${n}</th>${cs.map(c=>`<td>${c[i]}</td>`).join('')}</tr>`).join('');
   rules(!on);
-  $('status').textContent=msg||`Day ${Math.floor(W.t)}, ${p.f||p.dens<1?W.N.toLocaleString()+' hosts alive, ':''}${W.I.toLocaleString()} infected${W.moves?`, ${W.moves} new population${W.moves>1?'s':''} so far (last one began with ${W.carried.toLocaleString()} infected)`:''}.`;
-  series($('tA'),1,[[ai,'--fast','invasion best'],[al,'--slow','long-term best']]); series($('tS'),2,[[Sx,'--slow',p.fd?'1/R₀':'break-even']]); if(p.season) year($('tT'),bi,bl);
+  $('status').textContent=msg||`Day ${Math.floor(W.t)}, ${p.f||p.dens<1?W.N.toLocaleString()+' hosts alive, ':''}${W.I.toLocaleString()} infected${p.two&&W.I?` (${W.high.toLocaleString()} virulent, ${(W.I-W.high).toLocaleString()} mild)`:''}${W.moves?`, ${W.moves} new population${W.moves>1?'s':''} so far (last one began with ${W.carried.toLocaleString()} infected)`:''}.`;
+  if(p.two) duo($('tA')); else series($('tA'),1,[[ai,'--fast','invasion best'],[al,'--slow','long-term best']]); series($('tS'),2,[[Sx,'--slow',p.fd?'1/R₀':'break-even']]); if(p.season) p.two?year($('tT'),p.b1,p.b2):year($('tT'),bi,bl);
 }
-function year(svg,bi,bl){ const w=svg.clientWidth,h=svg.clientHeight; if(!w) return; const L=36,B=20,T=8,mx=Math.max(.1,bi*p.M*(1+p.amp))*1.05,X=v=>L+(w-L-8)*v,Y=v=>h-B-(h-B-T)*v/mx,at=(W.t%p.P)/p.P; let s=t(L-6,Y(0)+4,'0','end')+t(L-6,Y(mx)+10,mx.toFixed(1),'end')+`<path d="M${L} ${Y(0)}H${w-8}" stroke="var(--mute)"/>`+t(L,h-4,'0','middle')+t(w-8,h-4,'day '+p.P,'end');
-  for(const [b,c,n] of [[bi,'--fast','invasion best'],[bl,'--slow','long-term best']]){ let d=''; for(let i=0;i<=60;i++) d+=(i?'L':'M')+X(i/60).toFixed(1)+' '+Y(b*season(p,i/60*p.P)).toFixed(1); s+=`<path d="${d}" stroke="var(${c})" stroke-width="2.5"/><circle cx="${X(at)}" cy="${Y(b*season(p,at*p.P))}" r="5" fill="var(${c})" stroke="var(--bg)" stroke-width="2"/>`+tag(X(.5),Y(b*season(p,p.P/2))-7,n,'middle'); }
+function year(svg,bi,bl){ const w=svg.clientWidth,h=svg.clientHeight; if(!w) return; const L=36,B=20,T=8,mx=Math.max(.1,bi*p.M*(1+p.amp),bl*p.M*(1+(p.own?p.ampM:p.amp)))*1.05,X=v=>L+(w-L-8)*v,Y=v=>h-B-(h-B-T)*v/mx,at=(W.t%p.P)/p.P; let s=t(L-6,Y(0)+4,'0','end')+t(L-6,Y(mx)+10,mx.toFixed(1),'end')+`<path d="M${L} ${Y(0)}H${w-8}" stroke="var(--mute)"/>`+t(L,h-4,'0','middle')+t(w-8,h-4,'day '+p.P,'end');
+  for(const [b,c,n,z] of [[bi,'--fast',p.two?'virulent':'invasion best',1],[bl,'--slow',p.two?'mild':'long-term best',0]]){ let d=''; for(let i=0;i<=60;i++) d+=(i?'L':'M')+X(i/60).toFixed(1)+' '+Y(b*season(p,i/60*p.P,z)).toFixed(1); s+=`<path d="${d}" stroke="var(${c})" stroke-width="2.5"/><circle cx="${X(at)}" cy="${Y(b*season(p,at*p.P,z))}" r="5" fill="var(${c})" stroke="var(--bg)" stroke-width="2"/>`+(p.own&&z?tag(X(.27),Y(b*season(p,p.P*.27,z))-8,n,'start'):tag(X(.5),Y(b*season(p,p.P/2,z))+(p.own?16:-7),n,'middle')); }
   svg.innerHTML=`<g fill="none" font-size="13" style="font-family:inherit"><path d="M${X(at)} ${T}V${Y(0)}" stroke="var(--mute)"/>${s}</g>`; }
 const t=(x,y,v,a)=>`<text x="${x}" y="${y}" text-anchor="${a}" fill="var(--mute)">${v}</text>`;
 const tag=(x,y,v,a,cx)=>{ if(a==='end'&&x<110&&cx!==undefined){ x=cx+18; a='start'; } return `<text x="${x}" y="${y}" text-anchor="${a}" fill="var(--ink)" font-weight="700" stroke="var(--bg)" stroke-width="4" stroke-linejoin="round" paint-order="stroke">${v}</text>`; };
@@ -592,6 +668,32 @@ function series(svg,ix,refs){ const w=svg.clientWidth,h=svg.clientHeight; if(!w)
   if(ix===2){ const v=hold===null?W.S:hold,x=X(W.t); s+=`<circle cx="${x}" cy="${Y(v)}" r="6" fill="var(--hue)" stroke="var(--bg)" stroke-width="2"/>`+tag(x>w-60?x-10:x+10,Y(v)<24?Y(v)+18:Y(v)-9,f2(v),x>w-60?'end':'start'); }
   svg.innerHTML=`<g fill="none" font-size="13" style="font-family:inherit">${s}</g>`; }
 
+// infected share of each of two viruses
+function duo(svg){ const w=svg.clientWidth,h=svg.clientHeight; if(!w) return; const H=Math.max(200,Math.ceil(W.t*1.05/100)*100); let mx=.05; for(const e of hist) mx=Math.max(mx,e[3],e[4]); mx*=1.15; const L=36,B=20,T=6,X=v=>L+(w-L-8)*v/H,Y=v=>h-B-(h-B-T)*v/mx; let s='';
+  for(const v of [0,mx/2,mx]) s+=t(L-6,Y(v)+4,pct(v),'end'); s+=`<path d="M${L} ${Y(0)}H${w-8}" stroke="var(--mute)"/>`+t(L,h-4,'0','middle')+t(w-8,h-4,'day '+H,'end');
+  const e=hist[hist.length-1],top=e[3]>=e[4]; for(const [i,c,n,u] of [[3,'--fast','virulent',top],[4,'--slow','mild',!top]]){ s+=`<path d="M${hist.map(q=>X(q[0]).toFixed(1)+' '+Y(q[i]).toFixed(1)).join('L')}" stroke="var(${c})" stroke-width="2.5" stroke-linejoin="round"/>`; s+=tag(Math.min(X(e[0])+8,w-10),Math.max(14,Math.min(h-B-4,Y(e[i])+(u?-6:Math.abs(Y(e[3])-Y(e[4]))<16?16:-6))),n,X(e[0])>w-80?'end':'start'); }
+  svg.innerHTML=`<g fill="none" font-size="13" style="font-family:inherit">${s}</g>`; }
+
+// ---------- Maps of the long-run outcome for two viruses ----------
+const AS=Array.from({length:11},(_,i)=>i/10), LS=Array.from({length:13},(_,i)=>i-6), KIND=['--fast','--slow','--both','--first'], SAYS=['the virulent virus wins','the mild virus wins','both persist','whichever virus is there first keeps the other out'];
+let mapKey='',cells=null;
+function outcome(V,M,av,am,lead){ const mild=invades(p,p.b2,p.a2,am,lead,V),vir=invades(p,p.b1,p.a1,av,-lead,M); return mild&&vir?2:mild?1:vir?0:3; } // V, M: averages set by the virulent and the mild virus alone
+function maps(){ const show=p.two&&p.season&&p.own; $('maps').hidden=!show; if(!show||!W) return;
+  const key=[p.b1,p.a1,p.b2,p.a2,p.w,p.wM,p.d,p.P,p.M,p.dens,p.fd].join(); if(key!==mapKey){ mapKey=key; cells={V:AS.map(A=>alone(p,p.b1,p.a1,A,p.w)),M:AS.map(A=>alone(p,p.b2,p.a2,A,p.wM))}; }
+  const none=ratio(p,p.b1,p.a1)>=ratio(p,p.b2,p.a2)?0:1, R=p.M*full(p), alive=[p.b1/(p.a1+p.d)*R>1,p.b2/(p.a2+p.d)*R>1];
+  const now=alive[0]&&alive[1]?outcome(alone(p,p.b1,p.a1,p.amp,p.w),alone(p,p.b2,p.a2,p.ampM,p.wM),p.amp,p.ampM,p.lead/12):-1;
+  $('mapSay').innerHTML=now<0?'At least one of these viruses has R₀ below 1, so it cannot persist with or without seasons.':`Without seasons, ${SAYS[none]}. With your settings, <b>${SAYS[now]}</b>.`;
+  const grid=(svg,xs,ys,f,title,xn,yn,fx,mark)=>{ const w=svg.clientWidth,h=svg.clientHeight; if(!w) return; const L=46,B=38,T=24,Rt=6,cw=(w-L-Rt)/xs.length,ch=(h-B-T)/ys.length; let s=`<text x="0" y="13" fill="var(--ink)" font-weight="700">${title}</text>`;
+    xs.forEach((x,i)=>ys.forEach((y,j)=>{ s+=`<rect data-i="${i}" data-j="${j}" x="${L+cw*i}" y="${h-B-ch*(j+1)}" width="${cw+.4}" height="${ch+.4}" fill="var(${KIND[f(i,j)]})" stroke="var(--bg)" stroke-width="1"/>`; }));
+    xs.forEach((x,i)=>{ if(fx(x)!=='') s+=t(L+cw*(i+.5),h-B+16,fx(x),'middle'); }); ys.forEach((y,j)=>{ if(j%5===0) s+=t(L-6,h-B-ch*(j+.5)+4,pct(y),'end'); });
+    s+=t((L+w-Rt)/2,h-3,xn,'middle')+`<text fill="var(--mute)" transform="translate(11 ${(T+h-B)/2}) rotate(-90)" text-anchor="middle">${yn}</text>`;
+    if(mark){ const [x,y]=mark; s+=`<circle cx="${L+cw*((x-xs[0])/(xs[1]-xs[0])+.5)}" cy="${h-B-ch*(y*10+.5)}" r="8" stroke="var(--bg)" stroke-width="6" pointer-events="none"/><circle cx="${L+cw*((x-xs[0])/(xs[1]-xs[0])+.5)}" cy="${h-B-ch*(y*10+.5)}" r="8" stroke="var(--ink)" stroke-width="3" pointer-events="none"/>`; }
+    svg.innerHTML=`<g fill="none" font-size="13" style="font-family:inherit">${s}</g>`; };
+  const safe=(i,j,l)=>!alive[0]?1:!alive[1]?0:outcome(cells.V[i],cells.M[j],AS[i],AS[j],l);
+  grid($('mA'),AS,AS,(i,j)=>safe(i,j,p.lead/12),p.lead?`Amplitudes, mild peaks ${Math.round(Math.abs(p.lead)/12*p.P)} days ${p.lead>0?'earlier':'later'}`:'Amplitudes, same timing','Amplitude, virulent','Amplitude, mild',x=>Math.round(x*10)%5?'':pct(x),[p.amp,p.ampM]);
+  grid($('mL'),LS,AS,(i,j)=>safe(j,j,LS[i]/12),'Timing, equal amplitudes','Days that mild peaks earlier','Amplitude of both',x=>x%3?'':minus(Math.round(x/12*p.P)),Math.abs(p.amp-p.ampM)<.001?[p.lead,p.amp]:null); }
+for(const id of ['mA','mL']) $(id).addEventListener('click',e=>{ const c=e.target.closest('rect'); if(!c) return; const i=+c.dataset.i,j=+c.dataset.j; if(id==='mA'){ p.amp=AS[i]; p.ampM=AS[j]; } else { p.lead=LS[i]; p.amp=p.ampM=AS[j]; } sync(); restart(); changed(); });
+
 // ---------- More information: graphs from the model's own functions ----------
 let kid=[], check=null, moreAt=0;
 function chart(id,o,lines,dots=[]){ const svg=$(id),w=svg.clientWidth,h=svg.clientHeight; if(!w) return; const L=48,B=40,T=10,Rt=14,X=v=>L+(w-L-Rt)*(o.log?Math.log(v)/Math.log(o.x):v/o.x),Y=v=>h-B-(h-B-T)*v/o.y; let s=`<clipPath id="c${id}"><rect x="${L}" y="${T-6}" width="${w-L-Rt+6}" height="${h-B-T+8}"/></clipPath>`;
@@ -602,9 +704,9 @@ function chart(id,o,lines,dots=[]){ const svg=$(id),w=svg.clientWidth,h=svg.clie
   svg.innerHTML=`<g fill="none" font-size="13" style="font-family:inherit">${s}</g>`; }
 const curve=(f,x0,x1,n=80)=>Array.from({length:n+1},(_,i)=>{ const x=x0+(x1-x0)*i/n; return [x,f(x)]; }), quart=[0,.25,.5,.75,1];
 const parent=()=>W.I?[W.mb,Math.max(W.ma,wall(p,W.mb))]:[p.b0,p.a0];
-function brood(){ const [b,a]=parent(); kid=[b,a,Array.from({length:300},()=>mutate({...p,u:1},b,a))]; }
-function runCheck(){ const q={...p,u:0,T:0,start:50},w=new World(q),d=[[0,w.sites,w.I/SITES]]; while(w.t<150){ w.step(q); if(w.t-d[d.length-1][0]>=1) d.push([w.t,w.sites,w.I/SITES]); } check=[d,equations(q,p.b0,p.a0,150)]; $('kC').textContent=`Solid: the grid. Dashed: the equations. Virus with β = ${f2(p.b0)} and α = ${f2(p.a0)}, starting from 50 infections.`; }
-function more(now_){ if(!$('more').open||!now_&&performance.now()-moreAt<900) return; moreAt=performance.now(); const [pb,pa]=parent(),m=season(p,W.t),bi=bestInv(p),ai=wall(p,bi),bl=bestLong(p),al=wall(p,bl),pr=v=>1-Math.exp(-v*STEP);
+function brood(){ const [b,a]=parent(); kid=[b,a,Array.from({length:300},()=>mutate({...p,u:1,two:0},b,a))]; }
+function runCheck(){ const q={...p,u:0,T:0,start:50,...(p.two?{two:0,b0:p.b1,a0:p.a1}:{})},w=new World(q),d=[[0,w.sites,w.I/SITES]]; while(w.t<150){ w.step(q); if(w.t-d[d.length-1][0]>=1) d.push([w.t,w.sites,w.I/SITES]); } check=[d,equations(q,q.b0,q.a0,150)]; $('kC').textContent=`Solid: the grid. Dashed: the equations. Virus with β = ${f2(q.b0)} and α = ${f2(q.a0)}, starting from 50 infections.`; }
+function more(now_){ if(!$('more').open||!now_&&performance.now()-moreAt<900) return; moreAt=performance.now(); const [pb,pa]=parent(),m=season(p,W.t,degree(parent()[1],ends(p))),bi=bestInv(p),ai=wall(p,bi),bl=bestLong(p),al=wall(p,bl),pr=v=>1-Math.exp(-v*STEP);
   const xr=Math.max(4,pb*m*1.1); chart('gA',{x:xr,y:.4,yt:[0,.1,.2,.3,.4],xt:[0,1,2,3,4],fy:pct,name:'Rate, per day'},[{d:curve(v=>v*STEP,0,xr,2),c:'--mute',w:1.5,dash:1,n:'rate × 0.1',at:[xr*.8,xr*.8*STEP],an:'end',dy:-6},{d:curve(pr,0,xr),c:'--ink',n:'chance per step',at:[xr*.72,pr(xr*.72)],dy:22}],[{x:pb*m,y:pr(pb*m),c:'--hue',n:'infects a contact',dx:-4,dy:-14},{x:pa+p.d,y:pr(pa+p.d),c:'--hue',n:'infection ends',dx:10,dy:16}]);
   const cn=+$('cutN').value,st=[[0,1]]; for(let k=1;k<=3*cn;k++){ const u=Math.pow(1-1/cn,k-1); st.push([k/cn,u],[k/cn,u*(1-1/cn)]); }
   chart('gI',{x:3,y:1,yt:quart,xt:[0,1,2,3],fy:pct,name:'Days, with a recovery rate of 1 per day'},[{d:curve(v=>Math.exp(-v),0,3),c:'--hue',w:3,n:'exact, e^(−t)',at:[1.6,Math.exp(-1.6)],dx:8,dy:-12},{d:st,c:'--ink',w:2}]);
@@ -621,13 +723,13 @@ function more(now_){ if(!$('more').open||!now_&&performance.now()-moreAt<900) re
   chart('gD',{x:dx,y:1,yt:quart,xt:quart.map(v=>v*dx),fy:pct,fx:v=>Math.round(v),name:'Days since infection'},ds.map(([a,c,n],i)=>{ const e=p.d+a,x=Math.min(dx*.6,-Math.log([.62,.4,.2][i])/e); return {d:curve(v=>Math.exp(-e*v),0,dx),c,n,at:[x,Math.exp(-e*x)],dx:8,dy:-4}; }));
   const lose=v=>x=>Math.pow(1-v,x),lg=v=>Array.from({length:81},(_,i)=>{ const x=Math.pow(500,i/80); return [x,lose(v)(x)]; }), now=p.T&&p.mode==='number'?p.F:0;
   chart('gE',{x:500,y:1,log:1,yt:quart,xt:[1,5,20,50,100,500],fy:pct,name:'Number of founders',under:(X,Y)=>now?`<path d="M${X(now)} ${Y(0)}V${Y(1)}" stroke="var(--hue)" stroke-width="2"/>`:''},[[.2,'20%',.5],[.05,'5%',.5],[.01,'1%',.5]].map(([v,n,y])=>{ const x=Math.log(y)/Math.log(1-v); return {d:lg(v),c:'--ink',n,at:[x,y],dx:7,dy:-3}; }));
-  const sp={...p,season:1},yy=p.M*(1+p.amp)*1.12,tk=yy>2?1:.5; chart('gF',{x:2,y:yy,yt:Array.from({length:Math.floor(yy/tk)+1},(_,i)=>i*tk),xt:[0,.5,1,1.5,2],fy:pct,name:'Years'},[{d:[[0,p.M],[2,p.M]],c:'--mute',w:1.5,dash:1},{d:curve(v=>season(sp,v*p.P),0,2,120),c:'--ink'}]);
+  const sp={...p,season:1},yy=p.M*(1+Math.max(p.amp,p.own?p.ampM:0))*1.12,tk=yy>2?1:.5; chart('gF',{x:2,y:yy,yt:Array.from({length:Math.floor(yy/tk)+1},(_,i)=>i*tk),xt:[0,.5,1,1.5,2],fy:pct,name:'Years'},[{d:[[0,p.M],[2,p.M]],c:'--mute',w:1.5,dash:1},{d:curve(v=>season(sp,v*p.P),0,2,120),c:p.own?'--fast':'--ink'},...(p.own?[{d:curve(v=>season(sp,v*p.P,0),0,2,120),c:'--slow'}]:[])]);
   const Rb=mean(p)*ratio(p,bl,al),ry=Math.max(2,Rb*1.15),rt=ry>8?4:ry>4?2:1; chart('gH',{x:1,y:ry,yt:Array.from({length:Math.floor(ry/rt)+1},(_,i)=>i*rt),xt:quart,fx:pct,name:'Host density'},[{d:[[0,1],[1,1]],c:'--mute',w:1.5,dash:1,n:'R₀ = 1',at:[.98,1],an:'end',dy:15},{d:[[0,Rb],[1,Rb]],c:'--hue',n:'share (frequency)',at:[.03,Rb],dy:-7},{d:[[0,0],[1,Rb]],c:'--fast',n:'number (density)',at:[.62,Rb*.62],dx:10,dy:14}],[{x:p.dens,y:Rb*full(p),c:'--ink'}]);
   if(!check) runCheck(); const [g,q]=check; chart('gG',{x:150,y:1,yt:quart,xt:[0,50,100,150],fy:pct,name:'Days'},[[1,'--mute','susceptible'],[2,'--fast','infected']].flatMap(([i,c,n])=>[{d:g.map(v=>[v[0],v[i]]),c,w:3,n,at:[104,g[Math.min(g.length-1,104)][i]],dy:-12},{d:q.map(v=>[v[0],v[i]]),c:'--ink',w:1.8,dash:1}])); }
 $('more').addEventListener('toggle',()=>{ if($('more').open){ kid=[]; check=null; more(true); } });
 $('cutN').oninput=()=>more(true); $('mNew').onclick=()=>{ brood(); more(true); }; $('kNew').onclick=()=>{ runCheck(); more(true); };
 { const P=World.prototype, clean=f=>{ const l=String(f).split('\n'),pad=Math.min(...l.slice(1).filter(v=>v.trim()).map(v=>v.match(/^ */)[0].length)); return l.map((v,i)=>i?v.slice(pad):v).join('\n'); };
-  const parts=[['One time step',P.step],['Mutation',mutate],['Who contacts whom',[contact,neighbor]],['Moving to a new population',P.move],['The limit of what is possible, and seasons',[wall,season]],['Random draws from a bell curve',gauss],['The equations used in the test',equations]];
+  const parts=[['One time step',P.step],['Mutation',mutate],['Who contacts whom',[contact,neighbor]],['Moving to a new population',P.move],['The limit of what is possible, and seasons',[wall,season,ends,degree]],['Who wins when seasons differ',[alone,invades]],['Random draws from a bell curve',gauss],['The equations used in the test',equations]];
   for(const [n,f] of parts){ const d=document.createElement('details'),m=document.createElement('summary'),c=document.createElement('pre'); m.textContent=n; c.textContent=[].concat(f).map(clean).join('\n\n'); c.tabIndex=0; d.append(m,c); $('src').append(d); }
   const b=document.createElement('button'); b.textContent='Copy all of the code above'; b.onclick=async()=>{ try{ await navigator.clipboard.writeText(parts.map(([n,f])=>'// '+n+'\n'+[].concat(f).map(clean).join('\n\n')).join('\n\n')); b.textContent='Copied'; }catch{ b.textContent='Copying is blocked here. Select the code instead.'; } }; $('src').append(b); }
 
@@ -635,7 +737,8 @@ $('cutN').oninput=()=>more(true); $('mNew').onclick=()=>{ brood(); more(true); }
 $('plane').addEventListener('click',e=>{ const r=$('plane').getBoundingClientRect(), b=(e.clientX-r.left-G.L)/(G.w-G.L-G.Rt)*G.xm, a=(G.h-G.B-(e.clientY-r.top))/(G.h-G.B-G.T)*(G.ym+G.y0)-G.y0;
   if(b<=0||b>G.xm||a>G.ym) return; const tooLow=a<wall(p,b)*.93-.01; if(tooLow) return ask('That virus is impossible: transmission this high needs more virulence. Click on or above the curve.');
   const A=Math.max(a,wall(p,b));
-  const g=W.S*season(p,W.t)*b-A-p.d, n=W.add(b,A,100,p); if(W.lost){ W.lost=false; msg=''; } ask(`You released ${n} infections with transmission ${f2(b)} and virulence ${f2(A)}. With ${p.fd?pct(W.S)+' of hosts susceptible':'a susceptible density of '+pct(W.S)}, they should ${g>.005?'grow':g<-.005?'decline':'hold steady'}, at ${minus(f2(g))} per day.`); play(true); draw(); world(); });
+  if(p.two){ const v=Math.hypot(G.X(b)-G.X(p.b1),G.Y(A)-G.Y(p.a1))<Math.hypot(G.X(b)-G.X(p.b2),G.Y(A)-G.Y(p.a2)),n=W.add(v?p.b1:p.b2,v?p.a1:p.a2,100,p); if(W.lost){ W.lost=false; msg=''; } ask(`You released ${n} infections of the ${v?'virulent':'mild'} virus.`); play(true); draw(); world(); return; }
+  const g=W.S*season(p,W.t,degree(A,ends(p)))*b-A-p.d, n=W.add(b,A,100,p); if(W.lost){ W.lost=false; msg=''; } ask(`You released ${n} infections with transmission ${f2(b)} and virulence ${f2(A)}. With ${p.fd?pct(W.S)+' of hosts susceptible':'a susceptible density of '+pct(W.S)}, they should ${g>.005?'grow':g<-.005?'decline':'hold steady'}, at ${minus(f2(g))} per day.`); play(true); draw(); world(); });
 
 function tick(now){ const dt=Math.min(.05,(now-last)/1000); last=now;
   if(on){ acc+=dt*p.speed; const t0=performance.now();
@@ -645,7 +748,7 @@ function tick(now){ const dt=Math.min(.05,(now-last)/1000); last=now;
     if(now-lastDraw>70){ lastDraw=now; world(); draw(); more(); } }
   requestAnimationFrame(tick); }
 new MutationObserver(redo).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']}); matchMedia('(prefers-color-scheme:dark)').addEventListener('change',redo);
-sync(); ask(EX[0][2]); restart(); play(on); const ro=new ResizeObserver(()=>draw()); ro.observe($('plane')); ro.observe($('tA')); new ResizeObserver(()=>more(true)).observe($('more')); requestAnimationFrame(n=>{ last=n; tick(n); });
+sync(); ask(EX[0][2]); restart(); play(on); const ro=new ResizeObserver(()=>{ draw(); maps(); }); ro.observe($('plane')); ro.observe($('tA')); ro.observe($('mA')); new ResizeObserver(()=>more(true)).observe($('more')); requestAnimationFrame(n=>{ last=n; tick(n); });
 }
 </script>
 </body>
