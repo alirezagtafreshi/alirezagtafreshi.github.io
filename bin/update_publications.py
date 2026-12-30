@@ -1,29 +1,28 @@
 #!/usr/bin/env python3
-"""Sync _bibliography/papers.bib with a Google Scholar profile.
+"""Add new papers to _bibliography/papers.bib from OpenAlex.
 
-Run by .github/workflows/update-publications.yml every week; can also be run
-locally:
+Run by .github/workflows/update-publications.yml twice a month; can also be
+run locally:
 
-    pip install bibtexparser==1.4.3 beautifulsoup4 requests
+    pip install bibtexparser==1.4.3 requests
     python bin/update_publications.py
 
 How entries are handled
-- Entries with a `scholar_id` field are managed by this script. Their
-  bibliographic fields (title, authors, venue, volume, pages, year, ...) are
-  refreshed from Scholar on every run; any other field you add by hand
-  (pdf, abstract, selected, abbr, preview, doi, ...) is kept.
-- Entries without `scholar_id` are yours: never touched or removed.
-- Papers deleted from the Scholar profile are removed here too.
-- Duplicate Scholar records of the same paper (same year, one title a prefix
-  of the other, same first author) are listed once.
-- Missing DOIs are looked up on Crossref (exact title + journal match only).
+- Entries without an `openalex_id` field are yours: never touched or removed.
+- A paper that is not in the file yet (by DOI or title) is added with an
+  `openalex_id`. Its bibliographic fields are refreshed on later runs, e.g.
+  when a preprint gets a journal; other fields you add (pdf, abstract,
+  selected, abbr, ...) are kept. To take over an entry, delete `openalex_id`.
+- Nothing is ever removed. To keep an unwanted paper off the page, delete its
+  entry and add its DOI to IGNORE_DOIS below.
+- Conference abstracts, datasets, corrections etc. are skipped (see TYPES).
 
-If Scholar blocks the request, the script exits with an error and leaves the
-file untouched.
+If OpenAlex fails or its answer looks wrong, the script exits with an error
+and leaves the file untouched. An API key is optional: set OPENALEX_API_KEY.
 """
 
 import argparse
-import random
+import os
 import re
 import sys
 import time
@@ -32,130 +31,77 @@ from pathlib import Path
 
 import bibtexparser
 import requests
-from bs4 import BeautifulSoup
 from bibtexparser.bparser import BibTexParser
 
-SCHOLAR_URL = "https://scholar.google.com/citations"
-CROSSREF_URL = "https://api.crossref.org/works"
-DEFAULT_USER = "yUTGv4UAAAAJ"
+OPENALEX_URL = "https://api.openalex.org/works"
+DEFAULT_AUTHOR = "A5073372555"  # Alireza G. Tafreshi, UBC
 DEFAULT_BIB = Path(__file__).resolve().parent.parent / "_bibliography" / "papers.bib"
 
-# Fields this script owns on managed entries (refreshed from Scholar each run).
-MANAGED_FIELDS = {
-    "title", "author", "journal", "booktitle", "publisher", "volume",
-    "number", "pages", "year", "month", "html", "scholar_id",
+# DOIs to leave off the page, lowercase, e.g. "10.1234/abcd".
+IGNORE_DOIS = set()
+
+# OpenAlex work type -> BibTeX entry type. Other types are skipped.
+TYPES = {
+    "article": "article",
+    "review": "article",
+    "letter": "article",
+    "preprint": "article",
+    "conference-paper": "inproceedings",
+    "book-chapter": "incollection",
+    "book": "book",
+    "dissertation": "phdthesis",
 }
-# Defaults given to newly added entries; editable afterwards.
+
+# Fields refreshed on entries that have an openalex_id.
+MANAGED_FIELDS = {
+    "title", "author", "journal", "booktitle", "school", "publisher", "volume",
+    "number", "pages", "year", "month", "doi", "html", "openalex_id",
+}
 NEW_ENTRY_DEFAULTS = {"bibtex_show": "true"}
 
 FIELD_ORDER = [
-    "title", "author", "journal", "booktitle", "volume", "number", "pages",
-    "year", "month", "publisher", "doi", "html", "pdf", "abstract",
-    "bibtex_show", "selected", "abbr", "preview", "scholar_id",
+    "title", "author", "journal", "booktitle", "school", "volume", "number",
+    "pages", "year", "month", "publisher", "doi", "html", "pdf", "abstract",
+    "bibtex_show", "selected", "abbr", "preview", "scholar_id", "openalex_id",
 ]
 MONTHS = ["jan", "feb", "mar", "apr", "may", "jun",
           "jul", "aug", "sep", "oct", "nov", "dec"]
 
-HEADERS = {
-    "User-Agent": (
-        "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 "
-        "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
-    ),
-    "Accept-Language": "en-US,en;q=0.9",
-}
 
-
-class ScholarBlocked(RuntimeError):
+class SourceError(RuntimeError):
     pass
 
 
-# --------------------------------------------------------------------------
-# Google Scholar
-# --------------------------------------------------------------------------
-
-def _get(session, params):
-    r = session.get(SCHOLAR_URL, params=params, headers=HEADERS, timeout=30)
-    text = r.text
-    if r.status_code != 200 or "gs_captcha" in text or "/sorry/" in r.url:
-        raise ScholarBlocked(f"Google Scholar returned HTTP {r.status_code} ({r.url})")
-    return BeautifulSoup(text, "html.parser")
-
-
-def list_works(session, user):
-    """All rows of the profile's article list."""
-    rows, start = [], 0
+def fetch_works(author):
+    """All works OpenAlex lists for the author."""
+    params = {"filter": f"author.id:{author}", "per_page": 100,
+              "sort": "publication_date:desc"}
+    if os.environ.get("OPENALEX_API_KEY"):
+        params["api_key"] = os.environ["OPENALEX_API_KEY"]
+    works, page = [], 1
     while True:
-        soup = _get(session, {"user": user, "hl": "en", "cstart": start,
-                              "pagesize": 100, "sortby": "pubdate"})
-        if not soup.select_one("#gsc_prf_in"):
-            raise ScholarBlocked("profile page has no author name; layout changed or blocked")
-        page = soup.select("tr.gsc_a_tr")
-        for tr in page:
-            a = tr.select_one("a.gsc_a_at")
-            if not a:  # "There are no articles in this profile."
-                continue
-            gray = tr.select("div.gs_gray")
-            rows.append({
-                "id": a.get("href", "").rsplit(":", 1)[-1],
-                "title": a.get_text(strip=True),
-                "authors": gray[0].get_text(strip=True) if gray else "",
-                "venue": gray[1].get_text(strip=True) if len(gray) > 1 else "",
-                "year": (tr.select_one(".gsc_a_h") or tr).get_text(strip=True)[:4],
-            })
-        if len(page) < 100:
-            return rows
-        start += 100
-        time.sleep(random.uniform(2, 4))
+        for attempt in range(4):
+            try:
+                r = requests.get(OPENALEX_URL, params={**params, "page": page}, timeout=30)
+                if r.status_code == 200:
+                    break
+                problem = f"HTTP {r.status_code}"
+            except requests.RequestException as exc:
+                problem = type(exc).__name__  # the full message could show the key
+            if attempt == 3:
+                raise SourceError(f"OpenAlex request failed: {problem}")
+            time.sleep(5 * 2 ** attempt)
+        data = r.json()
+        works += data["results"]
+        if not data["results"] or len(works) >= data["meta"]["count"]:
+            return works
+        page += 1
 
-
-def work_details(session, user, work_id):
-    """Fields from the paper's Scholar detail page."""
-    soup = _get(session, {"view_op": "view_citation", "hl": "en", "user": user,
-                          "citation_for_view": f"{user}:{work_id}"})
-    title_el = soup.select_one("#gsc_oci_title")
-    if not title_el:
-        raise ScholarBlocked(f"detail page for {work_id} has no title")
-    fields = {}
-    for row in soup.select("#gsc_oci_table .gs_scl"):
-        k = row.select_one(".gsc_oci_field")
-        v = row.select_one(".gsc_oci_value")
-        if k and v:
-            fields[k.get_text(strip=True)] = v.get_text(" ", strip=True)
-    link = soup.select_one("a.gsc_oci_title_link")
-    return {"title": title_el.get_text(" ", strip=True),
-            "link": link.get("href") if link else "",
-            "fields": fields}
-
-
-# --------------------------------------------------------------------------
-# Normalisation helpers
-# --------------------------------------------------------------------------
 
 def norm(s):
     s = unicodedata.normalize("NFKD", s or "")
     s = "".join(c for c in s if not unicodedata.combining(c))
     return re.sub(r"[^a-z0-9]+", " ", s.lower()).strip()
-
-
-def dedupe(rows):
-    """Drop duplicate Scholar records of one paper; keep the longest title."""
-    kept = []
-    for row in sorted(rows, key=lambda r: -len(r["title"])):
-        t = norm(row["title"])
-        first = norm(row["authors"].split(",")[0]).split()[-1:] or [""]
-        dup = False
-        for k in kept:
-            kt = norm(k["title"])
-            kfirst = norm(k["authors"].split(",")[0]).split()[-1:] or [""]
-            if (row["year"] == k["year"] and first == kfirst
-                    and (kt.startswith(t) or t.startswith(kt))):
-                print(f"  duplicate on Scholar, skipped: {row['title']!r} "
-                      f"(same paper as {k['title']!r})")
-                dup = True
-                break
-        if not dup:
-            kept.append(row)
-    return kept
 
 
 def tex_escape(s):
@@ -179,82 +125,41 @@ def format_name(name):
     return f"{last}, {' '.join(out)}"
 
 
-def format_authors(s):
-    names = [n for n in re.split(r",| and ", s) if n.strip() and n.strip() != "..."]
-    return " and ".join(format_name(n) for n in names)
+def bare_doi(s):
+    return re.sub(r"^(https?://(dx\.)?doi\.org/|doi:)", "", (s or "").strip().lower())
 
 
-def to_entry(work_id, d):
-    f = d["fields"]
-    e = {"scholar_id": work_id, "title": tex_escape(d["title"])}
-    authors = f.get("Authors") or f.get("Inventors") or ""
-    if authors:
-        e["author"] = format_authors(authors)
-    if f.get("Journal"):
-        e["ENTRYTYPE"], e["journal"] = "article", f["Journal"]
-    elif f.get("Conference"):
-        e["ENTRYTYPE"], e["booktitle"] = "inproceedings", f["Conference"]
-    elif f.get("Book"):
-        e["ENTRYTYPE"], e["booktitle"] = "incollection", f["Book"]
-    elif f.get("Source"):
-        e["ENTRYTYPE"], e["journal"] = "article", f["Source"]
-    else:
-        e["ENTRYTYPE"] = "misc"
-    for src, dst in (("Volume", "volume"), ("Issue", "number"),
-                     ("Publisher", "publisher")):
-        if f.get(src):
-            e[dst] = f[src]
-    if f.get("Pages"):
-        e["pages"] = re.sub(r"\s*[-–]+\s*", "--", f["Pages"])
-    date = f.get("Publication date", "")
-    m = re.match(r"(\d{4})(?:/(\d{1,2}))?", date)
+def to_entry(w):
+    title = re.sub(r"<[^>]+>", "", w["title"])
+    e = {"ENTRYTYPE": TYPES[w["type"]], "openalex_id": w["id"].rsplit("/", 1)[-1],
+         "title": tex_escape(re.sub(r"\s+", " ", title))}
+    e["author"] = " and ".join(
+        format_name(a["author"]["display_name"]) for a in w["authorships"])
+    location = w.get("primary_location") or {}
+    source = location.get("source") or {}
+    venue = source.get("display_name") or ""
+    field = {"article": "journal", "phdthesis": "school"}.get(e["ENTRYTYPE"], "booktitle")
+    if venue and e["ENTRYTYPE"] != "book":
+        e[field] = tex_escape(venue)
+    if source.get("host_organization_name"):
+        e["publisher"] = tex_escape(source["host_organization_name"])
+    b = w.get("biblio") or {}
+    if b.get("volume"):
+        e["volume"] = b["volume"]
+    if b.get("issue"):
+        e["number"] = b["issue"]
+    first, last = b.get("first_page"), b.get("last_page")
+    if first:
+        e["pages"] = f"{first}--{last}" if last and last != first else first
+    m = re.match(r"(\d{4})-(\d{2})", w.get("publication_date") or "")
     if m:
-        e["year"] = m.group(1)
-        if m.group(2):
-            e["month"] = MONTHS[int(m.group(2)) - 1]
-    for k in ("journal", "booktitle", "publisher"):
-        if k in e:
-            e[k] = tex_escape(e[k])
-    if d.get("link"):
-        e["html"] = d["link"]
+        e["year"], e["month"] = m.group(1), MONTHS[int(m.group(2)) - 1]
+    if w.get("doi"):
+        e["doi"] = re.sub(r"^https?://doi\.org/", "", w["doi"])
+    elif location.get("landing_page_url"):
+        e["html"] = location["landing_page_url"]
     return e
 
-
-# --------------------------------------------------------------------------
-# Crossref DOI lookup
-# --------------------------------------------------------------------------
-
-def crossref_doi(e):
-    venue = e.get("journal") or e.get("booktitle") or ""
-    if not venue:
-        return None
-    first_author = e.get("author", "").split(",")[0]
-    try:
-        r = requests.get(CROSSREF_URL, timeout=30, params={
-            "query.bibliographic": f"{e['title']} {first_author}",
-            "rows": 5, "select": "DOI,title,container-title,issued",
-            "mailto": "alireza@zoology.ubc.ca",
-        })
-        r.raise_for_status()
-        items = r.json()["message"]["items"]
-    except Exception as exc:  # never fail the sync over a DOI
-        print(f"  crossref lookup failed: {exc}")
-        return None
-    t, v = norm(e["title"].replace("\\", "")), norm(venue.replace("\\", ""))
-    for it in items:
-        it_title = norm((it.get("title") or [""])[0])
-        it_venue = norm((it.get("container-title") or [""])[0])
-        it_year = str(((it.get("issued") or {}).get("date-parts") or [[None]])[0][0])
-        year_ok = (not str(e.get("year", "")).isdigit()
-                   or (it_year.isdigit() and abs(int(it_year) - int(e["year"])) <= 1))
-        if it_title == t and it_venue and (it_venue in v or v in it_venue) and year_ok:
-            return it["DOI"]
-    return None
-
-
-# --------------------------------------------------------------------------
-# BibTeX read / merge / write
-# --------------------------------------------------------------------------
 
 def read_bib(path):
     if not path.exists():
@@ -277,34 +182,41 @@ def make_key(e, taken):
     return key
 
 
-def merge(existing, scholar_entries):
-    by_sid = {e["scholar_id"]: e for e in existing if e.get("scholar_id")}
-    taken = {e["ID"] for e in existing}
-    out = [e for e in existing if not e.get("scholar_id")]  # manual entries
-    seen = set()
-    for new in scholar_entries:
-        sid = new["scholar_id"]
-        seen.add(sid)
-        old = by_sid.get(sid)
-        if old:
-            merged = {k: v for k, v in old.items() if k not in MANAGED_FIELDS}
-            merged.update(new)
-            merged["ID"] = old["ID"]
-        else:
-            merged = dict(NEW_ENTRY_DEFAULTS, **new)
-            merged["ID"] = make_key(new, taken)
-            print(f"  new: {new['title']}")
-        if not merged.get("doi"):
-            doi = crossref_doi(merged)
-            if doi:
-                merged["doi"] = doi
-        if merged.get("doi"):
-            merged.pop("html", None)  # DOI button replaces Scholar's link
-        out.append(merged)
-    for sid, old in by_sid.items():
-        if sid not in seen:
-            print(f"  removed (no longer on Scholar): {old.get('title')}")
-    return out
+def merge(existing, works):
+    """Return (entries, changed). Entries keep their order in `existing`."""
+    out = [dict(e) for e in existing]
+    taken = {e["ID"] for e in out}
+    recognised = 0
+    # Published versions first, so a preprint of the same paper is a duplicate.
+    for w in sorted(works, key=lambda w: w["type"] == "preprint"):
+        label = f"{w.get('title')!r} ({w['type']})"
+        doi = bare_doi(w.get("doi"))
+        if not w.get("title") or w["type"] not in TYPES or w.get("is_retracted"):
+            print(f"  skipped: {label}")
+            continue
+        if doi and doi in IGNORE_DOIS:
+            print(f"  ignored: {label}")
+            continue
+        new = to_entry(w)
+        same = [i for i, e in enumerate(out)
+                if e.get("openalex_id") == new["openalex_id"]
+                or (doi and bare_doi(e.get("doi")) == doi)
+                or norm(e.get("title", "").replace("\\", "")) == norm(w["title"])]
+        if not same:
+            entry = {**NEW_ENTRY_DEFAULTS, **new, "ID": make_key(new, taken)}
+            out.append(entry)
+            print(f"  new: {label}")
+            continue
+        recognised += 1
+        old = out[same[0]]
+        owned = old.get("openalex_id")
+        if owned and (owned == new["openalex_id"] or w["type"] != "preprint"):
+            kept = {k: v for k, v in old.items() if k not in MANAGED_FIELDS}
+            out[same[0]] = {**kept, **new, "ID": old["ID"]}
+    if existing and not recognised:
+        raise SourceError("none of the papers already listed were found; "
+                          "the OpenAlex author ID may have changed")
+    return out, out != existing
 
 
 def sort_key(e):
@@ -318,52 +230,37 @@ def write_bib(path, entries):
         "---",
         "---",
         "",
-        "% Synced from Google Scholar by bin/update_publications.py.",
-        "% Entries with a scholar_id are refreshed automatically: edit their",
-        "% metadata on Google Scholar. Extra fields you add here (pdf, abstract,",
-        "% selected, abbr, preview, ...) are kept. Entries without scholar_id",
-        "% are never touched.",
+        "% New papers are added from OpenAlex by bin/update_publications.py.",
+        "% Entries without an openalex_id are never touched. Entries with one are",
+        "% refreshed, keeping any extra fields you add (pdf, abstract, selected, ...).",
         "",
     ]
     for e in sorted(entries, key=sort_key):
         fields = [k for k in FIELD_ORDER if k in e]
         fields += sorted(k for k in e if k not in fields and k not in ("ID", "ENTRYTYPE"))
         lines.append(f"@{e.get('ENTRYTYPE', 'misc')}{{{e['ID']},")
-        for k in fields:
-            lines.append(f"  {k} = {{{e[k]}}},")
-        lines.append("}")
-        lines.append("")
+        lines += [f"  {k} = {{{e[k]}}}," for k in fields]
+        lines += ["}", ""]
     path.write_text("\n".join(lines), encoding="utf-8")
 
 
-# --------------------------------------------------------------------------
-
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("--user", default=DEFAULT_USER, help="Google Scholar user id")
+    ap.add_argument("--author", default=DEFAULT_AUTHOR, help="OpenAlex author ID")
     ap.add_argument("--bib", type=Path, default=DEFAULT_BIB)
     args = ap.parse_args()
-
-    session = requests.Session()
     try:
-        rows = list_works(session, args.user)
-        print(f"Scholar profile lists {len(rows)} records")
-        rows = dedupe(rows)
-        entries = []
-        for row in rows:
-            time.sleep(random.uniform(2, 5))
-            entries.append(to_entry(row["id"], work_details(session, args.user, row["id"])))
-    except ScholarBlocked as exc:
+        works = fetch_works(args.author)
+        print(f"OpenAlex lists {len(works)} works")
+        entries, changed = merge(read_bib(args.bib), works)
+    except SourceError as exc:
         print(f"ERROR: {exc}. papers.bib left unchanged.", file=sys.stderr)
         return 2
-
-    existing = read_bib(args.bib)
-    if not entries and any(e.get("scholar_id") for e in existing):
-        print("ERROR: Scholar returned no papers; refusing to empty the list.", file=sys.stderr)
-        return 3
-
-    write_bib(args.bib, merge(existing, entries))
-    print(f"Wrote {args.bib}")
+    if changed:
+        write_bib(args.bib, entries)
+        print(f"Updated {args.bib}")
+    else:
+        print("Nothing to update")
     return 0
 
 
