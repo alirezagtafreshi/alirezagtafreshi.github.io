@@ -2,7 +2,7 @@
 layout: page
 permalink: /publications/
 title: publications
-description: Updated automatically from Google Scholar.
+description: Updated automatically every two weeks.
 nav: true
 nav_order: 2
 ---
